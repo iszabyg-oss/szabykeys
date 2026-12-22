@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hu" data-skin="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szaby Keys: reggae és dub hangszer</title>
+<meta name="description" content="Ingyenes reggae és dub hangszer Macre és Windowsra: 16 hangszer, szalagecho, rugós zengető, sziréna. Audio Unit, VST3 és önálló program.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Szaby Keys">
+<meta property="og:description" content="Ingyenes reggae és dub hangszer Macre és Windowsra.">
+<meta property="og:image" content="https://iszabyg-oss.github.io/szabykeys/img/og.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="fonts/BricolageExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+try{var k=localStorage.getItem('szaby-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}
+document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Ugrás a tartalomra</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main"><img src="img/logo.png" width="44" height="44" alt=""><span>Szaby Keys</span></a>
+    <nav id="nav" aria-label="Menü" data-i-label="menu">
+      <a href="#video" data-i="n1">Videó</a>
+      <a href="#hangszerek" data-i="n2">Hangszerek</a>
+      <a href="#dub" data-i="n3">Dub effektek</a>
+      <a href="#szinpad" data-i="n4">Színpadon</a>
+      <a href="#kerdesek" data-i="n5">Kérdések</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="skin" type="button"><i class="led"></i><span id="skinTxt">Day mode</span></button>
+      <button class="chip" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+      <a class="btn small" href="#letoltes" data-i="dl">Letöltés</a>
+      <button class="chip burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" data-i="menu">Menü</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="bands" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1 data-i="h1">Az egész reggae zenekar a kezed alatt.</h1>
+      <p class="lead" data-i="lead">Bubble orgona, skank zongora, roots basszus, fúvósok, dobok és egy teljes dub-pult. Ingyenes hangszer Macre és Windowsra.</p>
+      <div class="cta">
+        <a class="btn" href="#letoltes" data-i="cta1">Letöltés ingyen</a>
+        <a class="btn ghost" href="#video" data-i="cta2">Videó megnézése</a>
+      </div>
+      <p class="fine" data-i="fine">Működik Logic Pro, Ableton Live, Cubase, Reaper és más programok alatt, vagy magában is.</p>
+    </div>
+    <img class="hero-img shot" data-shot="hero" src="img/hero.webp" srcset="img/hero-s.webp 1028w, img/hero.webp 2056w" sizes="(max-width: 960px) 94vw, 60vw" width="2056" height="1596" alt="A Szaby Keys felülete: hangszerlista, dobpadok, dub effektek és billentyűzet" data-i-alt="heroAlt">
+  </div>
+</section>
+
+<section id="video" class="wrap">
+  <div class="head">
+    <h2 data-i="vH">Nézd meg, mit tud</h2>
+    <p data-i="vP">Minden hang a videóban a Szaby Keysből szól.</p>
+  </div>
+  <div class="screen">
+    <video id="promo" controls playsinline preload="none" poster="img/poster-wide.webp"></video>
+  </div>
+</section>
+
+<section id="hangszerek" class="wrap">
+  <div class="head">
+    <h2 data-i="iH">Válassz hangszert, és hallgasd meg</h2>
+    <p data-i="iP">16 hangszer és több mint 80 kész hangszín. A felvételek effektek nélkül szólnak, ahogy a pluginből kijönnek.</p>
+  </div>
+  <div class="deck">
+    <div class="rail" id="rail" role="group" aria-label="Hangszerek" data-i-label="n2"></div>
+    <div class="stage">
+      <div class="lcdrow">
+        <button class="play" id="play" type="button" aria-label="Lejátszás"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+        <div class="lcd" aria-hidden="true"><b id="lcd1"></b><span id="lcd2"></span><em id="lcdT">0:00</em><i id="lcdBar"></i></div>
+        <button class="step" id="prev" type="button" aria-label="Előző hangszer" data-i-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z"/></svg></button>
+        <button class="step" id="next" type="button" aria-label="Következő hangszer" data-i-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l10-7z"/></svg></button>
+      </div>
+      <div class="show">
+      <div class="panel"><img id="deckImg" width="974" height="876" alt="" src="img/deck-skankkeys.webp"><canvas id="vinyl" width="432" height="432" aria-hidden="true"></canvas></div>
+      <p class="desc" id="desc" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dub" class="wrap">
+  <div class="head">
+    <h2 data-i="dH">Aztán jöhet a dub</h2>
+    <p data-i="dP">Szalagecho, rugós zengető, szalagtelítés, chorus, phaser és söprő dub filter. Mindegyik külön kapcsolható, és a dal tempóját követi.</p>
+  </div>
+  <div class="ab">
+    <div class="ab-txt">
+      <h3 id="abH" data-i="abH">Ugyanaz a menet, két világ</h3>
+      <p data-i="abP">Indítsd el, és kapcsolgasd zene közben.</p>
+    </div>
+    <button class="btn ghost" id="abPlay" type="button"><span data-i="play">Lejátszás</span></button>
+    <div class="seg" role="group" aria-labelledby="abH">
+      <button type="button" id="abDry" aria-pressed="true" data-i="dry">Szárazon</button>
+      <button type="button" id="abDub" aria-pressed="false" data-i="wet">Echo, rugó, szalag</button>
+    </div>
+  </div>
+  <div class="padbox">
+    <div class="pad-head">
+      <h3>Sound FX</h3>
+      <p data-i="fxP">Nyolc pad a sound systemek világából. Nyomd meg őket.</p>
+    </div>
+    <div class="pads" id="pads"></div>
+  </div>
+</section>
+
+<section id="szinpad" class="wrap">
+  <div class="row">
+    <img class="shot" data-shot="split" loading="lazy" src="img/split.webp" srcset="img/split-s.webp 1028w, img/split.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Osztott billentyűzet: bal kézben basszus, jobb kézben zongora" data-i-alt="splitAlt">
+    <div>
+      <h2 data-i="sH">Bal kézben basszus, jobb kézben skank</h2>
+      <p data-i="sP">A Split gomb kettéosztja a billentyűzetet. Mindkét oldal saját hangszert, hangerőt és transzponálást kap, a határt pedig egy billentyű leütésével állítod be.</p>
+    </div>
+  </div>
+  <div class="row flip">
+    <img class="shot" data-shot="stage" loading="lazy" src="img/stage.webp" srcset="img/stage-s.webp 1028w, img/stage.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Színpadi nézet: dalsorrend, dalszöveg és akkordok" data-i-alt="stageAlt">
+    <div>
+      <h2 data-i="tH">A koncert egyetlen képernyőn</h2>
+      <p data-i="tP">Az „On the stage” nézetben ott a dalsorrend, a dalszöveg és az akkordok nagy betűkkel. Minden dalhoz több hangszínt menthetsz, és egy gombbal lépsz a következőre.</p>
+    </div>
+  </div>
+  <dl class="more">
+    <div><dt data-i="m1">Saját hangminták</dt><dd data-i="m1d">Négy pad, amelyre bármilyen hangfájlt ráhúzhatsz.</dd></div>
+    <div><dt data-i="m2">Más pluginek a láncban</dt><dd data-i="m2d">Négy külső VST3 vagy Audio Unit hangszer szólhat a dub effekteken át.</dd></div>
+    <div><dt>MIDI Learn</dt><dd data-i="m3d">Kattints egy gombra, tekerd meg a kontrollereden, és össze is vannak kötve.</dd></div>
+    <div><dt data-i="m4">Tempó és hangolás</dt><dd data-i="m4d">Követi a zeneprogram tempóját, és a zenekarhoz hangolható, ha az nem 440 Hz-en játszik.</dd></div>
+  </dl>
+</section>
+
+<section id="letoltes" class="dl-sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="lH">Letöltés</h2>
+      <p data-i="lP">Ingyenes, regisztráció nélkül. Válaszd ki a gépedet, és a letöltés azonnal indul.</p>
+    </div>
+    <p class="phone" id="phone" hidden data-i="phone">Most telefonon vagy. A Szaby Keys számítógépen fut, ezért a letöltéshez ott nyisd meg ezt az oldalt.</p>
+    <div class="dls">
+      <a class="dl" data-os="arm" href="#"><strong>Mac, Apple chip</strong><span data-i="os1">M1, M2, M3, M4 vagy újabb</span><em>644 MB</em><b data-i="dl">Letöltés</b></a>
+      <a class="dl" data-os="intel" href="#"><strong data-i="os2t">Mac, Intel</strong><span data-i="os2">macOS 10.13 vagy újabb</span><em>645 MB</em><b data-i="dl">Letöltés</b></a>
+      <a class="dl" data-os="win" href="#"><strong>Windows</strong><span data-i="os3">Windows 10 vagy 11, 64 bites</span><em>460 MB</em><b data-i="dl">Letöltés</b></a>
+    </div>
+    <p class="fine" data-i="lF">Nem tudod, milyen Maced van? Alma menü, majd „A Mac névjegye”: ha a Chip sorban Apple áll, az elsőt válaszd.</p>
+    <div class="install">
+      <div>
+        <h3 data-i="macH">Telepítés Macen</h3>
+        <ol id="macSteps">
+          <li data-i="mac1">Kattints duplán a letöltött fájlra.</li>
+          <li data-i="mac2">Ha a macOS nem engedi megnyitni, menj a Rendszerbeállítások „Adatvédelem és biztonság” lapjára, és lent válaszd a „Megnyitás mindenképp” gombot.</li>
+          <li data-i="mac3">Menj végig a telepítőn, majd indítsd újra a zeneprogramodat.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i="winH">Telepítés Windowson</h3>
+        <ol id="winSteps">
+          <li data-i="win1">Kattints duplán a letöltött fájlra.</li>
+          <li data-i="win2">Ha a Windows kék ablakkal figyelmeztet, válaszd a „További információ”, majd a „Futtatás mindenképpen” lehetőséget.</li>
+          <li data-i="win3">Menj végig a telepítőn, majd kerestesd meg az új VST3 plugint a zeneprogramoddal.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i="getH">Ezt kapod</h3>
+        <ul>
+          <li data-i="get1">VST3 plugin Macre és Windowsra</li>
+          <li data-i="get2">Audio Unit Macre (Logic Pro, GarageBand, MainStage)</li>
+          <li data-i="get3">Önálló program, amelyhez nem kell zeneprogram</li>
+          <li data-i="get4">Az összes felvett hangminta</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kerdesek" class="wrap faq">
+  <h2 data-i="qH">Gyakori kérdések</h2>
+  <div>
+    <details><summary data-i="q1">Tényleg ingyenes?</summary><p data-i="a1">Igen, minden hangszer és effekt benne van, időkorlát nélkül. Ha tetszik, egy kávéval támogathatod a fejlesztését, de ez nem feltétel.</p></details>
+    <details><summary data-i="q2">Miért figyelmeztet a gépem telepítéskor?</summary><p data-i="a2">Mert a telepítőn nincs fizetős fejlesztői aláírás, ezért a macOS és a Windows nem ismeri a készítőjét. A fenti telepítési lépésekkel megnyithatod. Csak erről az oldalról töltsd le.</p></details>
+    <details><summary data-i="q3">Nem látom a plugint a Logic Próban. Mit tegyek?</summary><p data-i="a3">Zárd be és nyisd meg újra a Logicot. Ha így sincs ott, a Beállítások között nyisd meg a Plug-in kezelőt, keresd meg a Szaby Keyst, és ellenőriztesd újra.</p></details>
+    <details><summary data-i="q4">Kell hozzá zeneprogram vagy MIDI-billentyűzet?</summary><p data-i="a4">Zeneprogram nem kell, önálló programként is elindul. A képernyőn látható billentyűket egérrel is megszólaltathatod, de MIDI-billentyűzettel az igazi.</p></details>
+    <details><summary data-i="q5">Miért ekkora a letöltés?</summary><p data-i="a5">Mert valódi hangszerek felvételei vannak benne: zongorák, fúvósok, dobok, ütősök, basszusgitár és melodika.</p></details>
+  </div>
+</section>
+
+<section class="support">
+  <div class="wrap support-in">
+    <svg class="cup" viewBox="0 0 200 200" aria-hidden="true"><use href="#cup"/></svg>
+    <div>
+      <h2 data-i="cH">Tetszik? Hívj meg egy kávéra.</h2>
+      <p data-i="cP">A Szaby Keyst egy reggae zenész készíti. Minden kávé segít, hogy új hangok és javítások szülessenek.</p>
+      <a class="btn gold coffee" href="#" target="_blank" rel="noopener"><span data-i="cB">Meghívlak egy kávéra</span></a>
+      <p class="soon" hidden data-i="soon">A támogatás hamarosan elérhető.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Szaby Keys</strong> <span id="ver"></span></p>
+  <p data-i="credits">Hangminták: Salamander Grand Piano, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, rövidítve); Versilian Studios, Karoryfer Samples és Adequate Sounds (CC0). Betűk: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). A programnevek a tulajdonosaik védjegyei.</p>
+  <p data-i="priv">Az oldal nem használ sütit és nem követ.</p>
+</footer>
+
+<dialog id="thanks" aria-labelledby="tyH">
+  <form method="dialog"><button class="x" aria-label="Bezárás" data-i-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <svg class="cup" viewBox="0 0 200 200" aria-hidden="true"><use href="#cup"/></svg>
+  <h2 id="tyH" data-i="tyH">Indul a letöltés</h2>
+  <p data-i="tyP">A Szaby Keys ingyenes. Ha örömöd leled benne, hívj meg egy kávéra, abból készülnek a következő hangok.</p>
+  <a class="btn gold coffee" href="#" target="_blank" rel="noopener"><span data-i="cB">Meghívlak egy kávéra</span></a>
+  <p class="soon" hidden data-i="soon">A támogatás hamarosan elérhető.</p>
+  <form method="dialog"><button class="later" data-i="later">Most nem, csak a letöltést kérem</button></form>
+  <div class="after">
+    <h3 data-i="afterH">Ha letöltődött</h3>
+    <ol id="tySteps"></ol>
+    <p><span data-i="again">Nem indult el?</span> <a id="againLink" href="#" data-i="againL">Letöltés újra</a></p>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="cup">
+    <circle cx="96" cy="100" r="92" fill="#efeadc"/><circle cx="96" cy="100" r="78" fill="none" stroke="#d3cdbc" stroke-width="2"/>
+    <rect x="146" y="86" width="48" height="28" rx="14" fill="#f4bf4a"/><rect x="156" y="95" width="28" height="10" rx="5" fill="#efeadc"/>
+    <circle cx="96" cy="100" r="62" fill="#f4bf4a"/><circle cx="96" cy="100" r="54" fill="#1d120b"/>
+    <g fill="none" stroke="#4a3020" stroke-width="1.6"><circle cx="96" cy="100" r="48"/><circle cx="96" cy="100" r="42"/><circle cx="96" cy="100" r="36"/><circle cx="96" cy="100" r="30"/></g>
+    <circle cx="96" cy="100" r="22" fill="#efeadc"/>
+    <g fill="none" stroke-width="5"><path d="M96 80.500a19.500 19.500 0 0 1 16.900 29.250" stroke="#f2574b"/><path d="M112.900 109.750a19.500 19.500 0 0 1-33.800 0" stroke="#f4bf4a"/><path d="M79.100 109.750A19.500 19.500 0 0 1 96 80.500" stroke="#47c46b"/></g>
+    <circle cx="96" cy="100" r="3.500" fill="#1d120b"/>
+  </g>
+</defs></svg>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
