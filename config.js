@@ -2,6 +2,8 @@
 window.SZABY = {
   // Buy Me a Coffee felhasználónév (a buymeacoffee.com/ utáni rész). Amíg üres, a gomb nem visz sehová.
   coffee: 'SzabyG',
+  // GoatCounter kód (a <kód>.goatcounter.com első része). Amíg üres, az oldal semmit nem számol.
+  counter: 'szabykeys',
   version: '1.1.1',
   // A telepítők helye (GitHub Releases)
   base: 'https://github.com/iszabyg-oss/szabykeys/releases/download/v1.1.1/',

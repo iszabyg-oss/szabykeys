@@ -45,6 +45,7 @@ const EN = {
   cH: 'Like it? Buy me a coffee.', cP: 'Szaby Keys is made by a reggae musician. Every coffee helps new sounds and fixes happen.', cB: 'Buy me a coffee', soon: 'Support opens soon.',
   credits: 'Samples: Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened); Versilian Studios, Karoryfer Samples and Adequate Sounds (CC0). Fonts: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). Product names are trademarks of their owners.',
   priv: 'This page uses no cookies and does not track you.',
+  privC: 'This page uses no cookies. Visits and clicks on the download and support buttons are counted anonymously by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: the referring site, country, browser and screen size.',
   phone: 'You are on a phone. Szaby Keys runs on a computer, so open this page there to download it.', day: 'Day mode', night: 'Night mode',
   close: 'Close', tyH: 'Your download is starting', tyP: 'Szaby Keys is free. If you enjoy it, buy me a coffee: that is what the next sounds are made of.',
   later: 'Not now, just the download', afterH: 'Once it has downloaded', again: 'Nothing happened?', againL: 'Download again', os2t: 'Mac, Intel'
@@ -212,6 +213,16 @@ $('.screen').classList.toggle('tall', tall);
 v.poster = `img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `media/promo-${tall ? 'tall' : 'wide'}.mp4`;
 v.onplay = () => { halt(); abStop(); };
 
+/* ---------- latogatoszamlalo (GoatCounter, suti nelkul; csak ha a config.js-ben van kod) ---------- */
+const count = name => { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
+if (C.counter) {
+  $('#privOff').hidden = true; $('#privOn').hidden = false;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${encodeURIComponent(C.counter)}.goatcounter.com/count`;
+  document.head.append(s);
+}
+
 /* ---------- letoltes + tamogatas ---------- */
 const local = /^(localhost|127\.|\[::1\])/.test(location.host) || location.protocol === 'file:';
 const dlg = $('#thanks');
@@ -222,6 +233,7 @@ $$('.dl').forEach(a => {
   a.setAttribute('download', '');
   if ((isWin && os === 'win') || (isMac && os === 'arm')) a.classList.add('mine');
   a.addEventListener('click', () => {
+    count('letoltes-' + os);
     $('#againLink').href = a.href;
     $('#tySteps').innerHTML = $(os === 'win' ? '#winSteps' : '#macSteps').innerHTML;
     if (dlg.showModal) { dlg.showModal(); dlg.scrollTop = 0; }
@@ -229,7 +241,7 @@ $$('.dl').forEach(a => {
 });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $$('.coffee').forEach(a => {
-  if (C.coffee) a.href = 'https://buymeacoffee.com/' + encodeURIComponent(C.coffee);
+  if (C.coffee) { a.href = 'https://buymeacoffee.com/' + encodeURIComponent(C.coffee); a.addEventListener('click', () => count('kave')); }
   else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.nextElementSibling.hidden = false; }
 });
 $('#ver').textContent = C.version;
