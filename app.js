@@ -1,6 +1,7 @@
 (() => {
+if (window.GOING) return;                                    // mar az angol oldalra tartunk
 const C = window.SZABY, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const root = document.documentElement;
+const root = document.documentElement, UP = root.dataset.base || '';   // UP: a gyoker az en/ oldalrol nezve
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
 const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
 
@@ -67,8 +68,7 @@ const HU = { stop: 'Megállítás', day: 'Nappali', night: 'Éjszakai',
 $$('[data-i]').forEach(e => HU[e.dataset.i] ??= e.innerHTML);
 $$('[data-i-alt]').forEach(e => HU[e.dataset.iAlt] = e.alt);
 $$('[data-i-label]').forEach(e => HU[e.dataset.iLabel] ??= e.getAttribute('aria-label'));
-let lang = new URLSearchParams(location.search).get('lang') || load('szaby-lang') || ((navigator.language || 'hu').startsWith('hu') ? 'hu' : 'en');
-if (lang !== 'en') lang = 'hu';
+const lang = root.lang === 'en' ? 'en' : 'hu';               // minden nyelvnek kulon oldala van (Tools/build_en.mjs)
 const tr = k => (lang === 'en' ? EN : HU)[k] ?? HU[k];
 
 /* ---------- hangszerek ---------- */
@@ -100,7 +100,7 @@ INST.forEach((x, i) => {
   rail.append(b);
 });
 const day = () => root.dataset.skin === 'day';
-const img = k => `img/${k}${day() ? '-day' : ''}`;
+const img = k => `${UP}img/${k}${day() ? '-day' : ''}`;
 function show() {
   const x = INST[cur];
   [...rail.children].forEach((b, i) => b.setAttribute('aria-pressed', i === cur));
@@ -129,7 +129,7 @@ function audio() {
 function start() {
   audio(); abStop(); $('#promo').pause();
   const src = `audio/${INST[cur][0]}.m4a`;
-  if (!au.src.endsWith(src)) au.src = src;
+  if (!au.src.endsWith(src)) au.src = UP + src;
   playing = true; label(); au.play().catch(e => { if (e.name !== 'AbortError') halt(); });
   requestAnimationFrame(tick);
 }
@@ -182,7 +182,7 @@ deckImg.addEventListener('load', vinyl);
 let ab = null, abLoad, wet = false;
 async function abStart() {
   audio(); halt(); $('#promo').pause();
-  abLoad ??= Promise.all(['ab-dry', 'ab-dub'].map(f => fetch(`audio/${f}.m4a`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))));
+  abLoad ??= Promise.all(['ab-dry', 'ab-dub'].map(f => fetch(`${UP}audio/${f}.m4a`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))));
   let bufs; try { bufs = await abLoad; } catch { abLoad = null; return; }
   if (ab) return;
   const at = ctx.currentTime + .05;
@@ -215,7 +215,7 @@ const FX = [
 FX.forEach(([n, c, d]) => {
   const b = document.createElement('button'); b.className = 'pad'; b.type = 'button'; b.style.setProperty('--c', c);
   b.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg><span>${n}</span>`;
-  const a = new Audio(); a.preload = 'none'; a.src = `audio/fx-${n.toLowerCase().replace(' ', '-')}.m4a`;
+  const a = new Audio(); a.preload = 'none'; a.src = `${UP}audio/fx-${n.toLowerCase().replace(' ', '-')}.m4a`;
   b.onclick = () => { a.currentTime = 0; a.play().catch(() => {}); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 160); };
   $('#pads').append(b);
 });
@@ -223,7 +223,7 @@ FX.forEach(([n, c, d]) => {
 /* ---------- video: telefonon az allo valtozat ---------- */
 const v = $('#promo'), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 $('.screen').classList.toggle('tall', tall);
-v.poster = `img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `media/promo-${tall ? 'tall' : 'wide'}.mp4`;
+v.poster = `${UP}img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `${UP}media/promo-${tall ? 'tall' : 'wide'}.mp4`;
 v.onplay = () => { halt(); abStop(); };
 
 /* ---------- latogatoszamlalo (GoatCounter, suti nelkul; csak ha a config.js-ben van kod) ---------- */
@@ -232,6 +232,7 @@ if (C.counter) {
   $('#privOff').hidden = true; $('#privOn').hidden = false;
   const s = document.createElement('script');
   s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  try { const r = sessionStorage.getItem('szaby-ref'); if (r) { window.goatcounter = { referrer: r }; sessionStorage.removeItem('szaby-ref'); } } catch {}
   s.dataset.goatcounter = `https://${encodeURIComponent(C.counter)}.goatcounter.com/count`;
   document.head.append(s);
 }
@@ -242,7 +243,7 @@ const dlg = $('#thanks');
 const isMac = /Mac/.test(navigator.platform) && !(navigator.maxTouchPoints > 1), isWin = /Win/.test(navigator.platform);
 $$('.dl').forEach(a => {
   const os = a.dataset.os;
-  a.href = (local ? 'downloads/' : C.base) + C.files[os];
+  a.href = (local ? UP + 'downloads/' : C.base) + C.files[os];
   a.setAttribute('download', '');
   if ((isWin && os === 'win') || (isMac && os === 'arm')) a.classList.add('mine');
   a.addEventListener('click', () => {
@@ -338,7 +339,6 @@ function text() {
   $$('[data-i]').forEach(e => e.innerHTML = tr(e.dataset.i));
   $$('[data-i-alt]').forEach(e => e.alt = tr(e.dataset.iAlt));
   $$('[data-i-label]').forEach(e => e.setAttribute('aria-label', tr(e.dataset.iLabel)));
-  document.title = lang === 'en' ? 'Szaby Keys: reggae and dub instrument' : 'Szaby Keys: reggae és dub hangszer';
   const L = $('#lang'); L.textContent = lang === 'en' ? 'HU' : 'EN'; L.lang = lang === 'en' ? 'hu' : 'en';
   L.setAttribute('aria-label', lang === 'en' ? 'Váltás magyarra' : 'Switch to English');
   show(); label(); skinLabel(); drawReviews();
@@ -349,7 +349,7 @@ function skin() {
   $$('.shot').forEach(e => { const k = img(e.dataset.shot); e.srcset = `${k}-s.webp 1028w, ${k}.webp 2056w`; e.src = k + '.webp'; });
   show();
 }
-$('#lang').onclick = () => { lang = lang === 'en' ? 'hu' : 'en'; save('szaby-lang', lang); text(); };
+$('#lang').onclick = () => { const to = lang === 'en' ? 'hu' : 'en'; save('szaby-lang', to); location.href = to === 'en' ? 'en/' : '../?lang=hu'; };
 $('#skin').onclick = () => { root.dataset.skin = day() ? 'night' : 'day'; save('szaby-skin', root.dataset.skin); skin(); };
 const nav = $('#nav'), bg = $('#burger');
 const menu = o => { nav.classList.toggle('open', o); bg.setAttribute('aria-expanded', o); };

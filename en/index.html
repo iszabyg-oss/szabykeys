@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="night" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szaby Keys: free reggae and dub instrument (VST3, AU)</title>
+<meta name="description" content="Free reggae and dub instrument for Mac and Windows: 16 instruments, tape echo, spring reverb, siren. Audio Unit, VST3 and standalone.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Szaby Keys">
+<meta property="og:description" content="The whole reggae band under your fingers. Free for Mac and Windows: VST3, AU and standalone.">
+<meta property="og:url" content="https://iszabyg-oss.github.io/szabykeys/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://iszabyg-oss.github.io/szabykeys/img/share-en.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iszabyg-oss.github.io/szabykeys/en/">
+<link rel="alternate" hreflang="hu" href="https://iszabyg-oss.github.io/szabykeys/">
+<link rel="alternate" hreflang="en" href="https://iszabyg-oss.github.io/szabykeys/en/">
+<link rel="alternate" hreflang="x-default" href="https://iszabyg-oss.github.io/szabykeys/en/">
+<link rel="icon" href="../img/logo.png">
+<link rel="preload" href="../fonts/BricolageExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>
+try{var k=localStorage.getItem('szaby-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}
+document.documentElement.classList.add('js');
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main"><img src="../img/logo.png" width="44" height="44" alt=""><span>Szaby Keys</span></a>
+    <nav id="nav" aria-label="Menu" data-i-label="menu">
+      <a href="#video" data-i="n1">Video</a>
+      <a href="#hangszerek" data-i="n2">Instruments</a>
+      <a href="#dub" data-i="n3">Dub effects</a>
+      <a href="#szinpad" data-i="n4">On stage</a>
+      <a href="#velemenyek" data-i="n6" hidden>Reviews</a>
+      <a href="#kerdesek" data-i="n5">Questions</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="skin" type="button"><i class="led"></i><span id="skinTxt">Day mode</span></button>
+      <button class="chip" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+      <a class="btn small" href="#letoltes" data-i="dl">Download</a>
+      <button class="chip burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" data-i="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="bands" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1 data-i="h1">The whole reggae band under your fingers.</h1>
+      <p class="lead" data-i="lead">Bubble organ, skank keys, roots bass, horns, drums and a full dub desk. A free instrument for Mac and Windows.</p>
+      <div class="cta">
+        <a class="btn" href="#letoltes" data-i="cta1">Download free</a>
+        <a class="btn ghost" href="#video" data-i="cta2">Watch the video</a>
+      </div>
+      <p class="fine" data-i="fine">Works in Logic Pro, Ableton Live, Cubase, Reaper and other hosts, or on its own.</p>
+    </div>
+    <img class="hero-img shot" data-shot="hero" src="../img/hero.webp" srcset="../img/hero-s.webp 1028w, ../img/hero.webp 2056w" sizes="(max-width: 960px) 94vw, 60vw" width="2056" height="1596" alt="The Szaby Keys window: instrument list, drum pads, dub effects and keyboard" data-i-alt="heroAlt">
+  </div>
+</section>
+
+<section id="video" class="wrap">
+  <div class="head">
+    <h2 data-i="vH">See what it does</h2>
+    <p data-i="vP">Every sound in the video comes from Szaby Keys. The narration is in Hungarian.</p>
+  </div>
+  <div class="screen">
+    <video id="promo" controls playsinline preload="none" poster="../img/poster-wide.webp"></video>
+  </div>
+</section>
+
+<section id="hangszerek" class="wrap">
+  <div class="head">
+    <h2 data-i="iH">Pick an instrument and listen</h2>
+    <p data-i="iP">16 instruments and more than 80 presets. These recordings have no effects on them: this is what comes out of the plugin.</p>
+  </div>
+  <div class="deck">
+    <div class="rail" id="rail" role="group" aria-label="Instruments" data-i-label="n2"></div>
+    <div class="stage">
+      <div class="lcdrow">
+        <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button>
+        <div class="lcd" aria-hidden="true"><b id="lcd1"></b><span id="lcd2"></span><em id="lcdT">0:00</em><i id="lcdBar"></i></div>
+        <button class="step" id="prev" type="button" aria-label="Previous instrument" data-i-label="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14L6 12z"/></svg></button>
+        <button class="step" id="next" type="button" aria-label="Next instrument" data-i-label="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l10-7z"/></svg></button>
+      </div>
+      <div class="show">
+      <div class="panel"><img id="deckImg" width="974" height="876" alt="" src="../img/deck-skankkeys.webp"><canvas id="vinyl" width="432" height="432" aria-hidden="true"></canvas></div>
+      <p class="desc" id="desc" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dub" class="wrap">
+  <div class="head">
+    <h2 data-i="dH">Then bring in the dub</h2>
+    <p data-i="dP">Tape echo, spring reverb, tape drive, chorus, phaser and a sweeping dub filter. Each has its own switch, and they follow the tempo of your song.</p>
+  </div>
+  <div class="ab">
+    <div class="ab-txt">
+      <h3 id="abH" data-i="abH">Same riff, two worlds</h3>
+      <p data-i="abP">Press play and switch while it runs.</p>
+    </div>
+    <button class="btn ghost" id="abPlay" type="button"><span data-i="play">Play</span></button>
+    <div class="seg" role="group" aria-labelledby="abH">
+      <button type="button" id="abDry" aria-pressed="true" data-i="dry">Dry</button>
+      <button type="button" id="abDub" aria-pressed="false" data-i="wet">Echo, spring, tape</button>
+    </div>
+  </div>
+  <div class="padbox">
+    <div class="pad-head">
+      <h3>Sound FX</h3>
+      <p data-i="fxP">Eight pads straight from the sound system. Hit them.</p>
+    </div>
+    <div class="pads" id="pads"></div>
+  </div>
+</section>
+
+<section id="szinpad" class="wrap">
+  <div class="row">
+    <img class="shot" data-shot="split" loading="lazy" src="../img/split.webp" srcset="../img/split-s.webp 1028w, ../img/split.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Split keyboard: bass in the left hand, piano in the right" data-i-alt="splitAlt">
+    <div>
+      <h2 data-i="sH">Bass in the left hand, skank in the right</h2>
+      <p data-i="sP">The Split button divides the keyboard. Each side gets its own instrument, volume and transpose, and you set the split point by playing a key.</p>
+    </div>
+  </div>
+  <div class="row flip">
+    <img class="shot" data-shot="stage" loading="lazy" src="../img/stage.webp" srcset="../img/stage-s.webp 1028w, ../img/stage.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Stage view: setlist, lyrics and chords" data-i-alt="stageAlt">
+    <div>
+      <h2 data-i="tH">The whole gig on one screen</h2>
+      <p data-i="tP">The “On the stage” view shows your setlist, lyrics and chords in large type. Store several sounds with every song and step to the next one with a single button.</p>
+    </div>
+  </div>
+  <dl class="more">
+    <div><dt data-i="m1">Your own samples</dt><dd data-i="m1d">Four pads that take any audio file you drop on them.</dd></div>
+    <div><dt data-i="m2">Other plugins in the chain</dt><dd data-i="m2d">Run up to four external VST3 or Audio Unit instruments through the dub effects.</dd></div>
+    <div><dt>MIDI Learn</dt><dd data-i="m3d">Click a knob, turn a control on your hardware, and they are linked.</dd></div>
+    <div><dt data-i="m4">Tempo and tuning</dt><dd data-i="m4d">Follows the tempo of your host, and tunes to the band when the band is not at 440 Hz.</dd></div>
+  </dl>
+</section>
+
+<section id="letoltes" class="dl-sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="lH">Download</h2>
+      <p data-i="lP">Free, no sign-up. Pick your computer and the download starts right away.</p>
+    </div>
+    <p class="phone" id="phone" hidden data-i="phone">You are on a phone. Szaby Keys runs on a computer, so open this page there to download it.</p>
+    <div class="dls">
+      <a class="dl" data-os="arm" href="#"><strong>Mac, Apple chip</strong><span data-i="os1">M1, M2, M3, M4 or newer</span><em>644 MB</em><b data-i="dl">Download</b></a>
+      <a class="dl" data-os="intel" href="#"><strong data-i="os2t">Mac, Intel</strong><span data-i="os2">macOS 10.13 or newer</span><em>645 MB</em><b data-i="dl">Download</b></a>
+      <a class="dl" data-os="win" href="#"><strong>Windows</strong><span data-i="os3">Windows 10 or 11, 64-bit</span><em>460 MB</em><b data-i="dl">Download</b></a>
+    </div>
+    <p class="fine" data-i="lF">Not sure which Mac you have? Apple menu, then “About This Mac”: if the Chip line says Apple, choose the first one.</p>
+    <div class="install">
+      <div>
+        <h3 data-i="macH">Installing on a Mac</h3>
+        <ol id="macSteps">
+          <li data-i="mac1">Double-click the downloaded file.</li>
+          <li data-i="mac2">If macOS will not open it, go to System Settings, “Privacy & Security”, scroll down and choose “Open Anyway”.</li>
+          <li data-i="mac3">Go through the installer, then restart your music software.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i="winH">Installing on Windows</h3>
+        <ol id="winSteps">
+          <li data-i="win1">Double-click the downloaded file.</li>
+          <li data-i="win2">If Windows shows a blue warning, choose “More info”, then “Run anyway”.</li>
+          <li data-i="win3">Go through the installer, then let your music software scan for the new VST3 plugin.</li>
+        </ol>
+      </div>
+      <div>
+        <h3 data-i="getH">What you get</h3>
+        <ul>
+          <li data-i="get1">VST3 plugin for Mac and Windows</li>
+          <li data-i="get2">Audio Unit for Mac (Logic Pro, GarageBand, MainStage)</li>
+          <li data-i="get3">A standalone app that needs no host</li>
+          <li data-i="get4">All the recorded samples</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="velemenyek" class="wrap" hidden>
+  <div class="head">
+    <h2 data-i="rH">Reviews</h2>
+    <p data-i="rP">Tried it? Tell us how it is. No sign-up, and your rating appears right away.</p>
+  </div>
+  <div class="rev">
+    <div class="rev-side">
+      <div class="score" id="score" hidden>
+        <b id="avg"></b>
+        <div><span class="st" id="avgSt" role="img"></span><span id="cnt"></span></div>
+        <ul class="bars" id="bars"></ul>
+      </div>
+      <form id="revForm" novalidate>
+        <fieldset class="pick">
+          <legend data-i="rQ">How many stars?</legend>
+          <div class="stars" id="stars"></div>
+        </fieldset>
+        <label for="rvName" data-i="rN">Your name (optional)</label>
+        <input id="rvName" maxlength="40" autocomplete="nickname">
+        <label for="rvText" data-i="rT">Your review (optional)</label>
+        <textarea id="rvText" rows="5" maxlength="1000"></textarea>
+        <label for="rvOs" data-i="rO">What do you run it on? (optional)</label>
+        <select id="rvOs"><option value="" data-i="rO0">Rather not say</option><option value="mac">Mac</option><option value="win">Windows</option></select>
+        <div class="trap" aria-hidden="true"><label for="rvWeb">Website</label><input id="rvWeb" tabindex="-1" autocomplete="off"></div>
+        <p class="msg" id="rvMsg" role="alert"></p>
+        <button class="btn" id="rvSend" data-i="rS">Send</button>
+        <p class="fine" data-i="rF">We do not ask for your email. Your name and review are public. Because of bots, text with links is not accepted.</p>
+      </form>
+      <div class="done" id="revDone" tabindex="-1" hidden><h3 data-i="rD">Thank you for the rating!</h3><p data-i="rDp">It already counts towards the average.</p></div>
+    </div>
+    <div class="rev-list">
+      <p class="empty" id="revEmpty" hidden></p>
+      <ol id="revList"></ol>
+      <button class="btn ghost" id="revMore" type="button" data-i="rM" hidden>Older reviews</button>
+    </div>
+  </div>
+</section>
+
+<section id="kerdesek" class="wrap faq">
+  <h2 data-i="qH">Common questions</h2>
+  <div>
+    <details><summary data-i="q1">Is it really free?</summary><p data-i="a1">Yes. Every instrument and effect is included, with no time limit. If you like it you can support it with a coffee, but you do not have to.</p></details>
+    <details><summary data-i="q2">Why does my computer warn me when I install it?</summary><p data-i="a2">The installer has no paid developer signature, so macOS and Windows do not recognise its maker. The installation steps above show how to open it. Only download it from this page.</p></details>
+    <details><summary data-i="q3">I cannot see the plugin in Logic Pro. What now?</summary><p data-i="a3">Quit Logic and open it again. If it is still missing, open the Plug-in Manager in Settings, find Szaby Keys and rescan it.</p></details>
+    <details><summary data-i="q4">Do I need music software or a MIDI keyboard?</summary><p data-i="a4">No music software needed: it also runs as a standalone app. You can play the on-screen keys with the mouse, but a MIDI keyboard is where it comes alive.</p></details>
+    <details><summary data-i="q5">Why is the download so large?</summary><p data-i="a5">It contains recordings of real instruments: pianos, horns, drums, percussion, bass guitar and melodica.</p></details>
+  </div>
+</section>
+
+<section class="support">
+  <div class="wrap support-in">
+    <svg class="cup" viewBox="0 0 200 200" aria-hidden="true"><use href="#cup"/></svg>
+    <div>
+      <h2 data-i="cH">Like it? Buy me a coffee.</h2>
+      <p data-i="cP">Szaby Keys is made by a reggae musician. Every coffee helps new sounds and fixes happen.</p>
+      <a class="btn gold coffee" href="#" target="_blank" rel="noopener"><span data-i="cB">Buy me a coffee</span></a>
+      <p class="soon" hidden data-i="soon">Support opens soon.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><strong>Szaby Keys</strong> <span id="ver"></span></p>
+  <p data-i="credits">Samples: Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened); Versilian Studios, Karoryfer Samples and Adequate Sounds (CC0). Fonts: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). Product names are trademarks of their owners.</p>
+  <p data-i="priv" id="privOff">This page uses no cookies and does not track you.</p>
+  <p data-i="privC" id="privOn" hidden>This page uses no cookies. Visits and clicks on the download and support buttons are counted anonymously by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: the referring site, country, browser and screen size.</p>
+  <p data-i="privR" id="privRev" hidden>For reviews we store what you type, the time and the page language, on Cloudflare. To keep bots out, your IP address is turned into a code that changes daily and is deleted after midnight. To have your review removed, say so in a new rating or under the YouTube video.</p>
+</footer>
+
+<a class="coffee float" id="float" href="#" target="_blank" rel="noopener" aria-label="Buy me a coffee" data-i-label="cF"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19h27v13a9 9 0 0 1-9 9h-9a9 9 0 0 1-9-9zM35 23h3a5.500 5.500 0 0 1 0 11h-3M16 6c-3 3 3 5 0 8M27 6c-3 3 3 5 0 8"/></svg><span class="long" data-i="cF">Buy me a coffee</span><span class="short" data-i="cS" aria-hidden="true">Coffee</span></a>
+
+<dialog id="thanks" aria-labelledby="tyH">
+  <form method="dialog"><button class="x" aria-label="Close" data-i-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <svg class="cup" viewBox="0 0 200 200" aria-hidden="true"><use href="#cup"/></svg>
+  <h2 id="tyH" data-i="tyH">Your download is starting</h2>
+  <p data-i="tyP">Szaby Keys is free. If you enjoy it, buy me a coffee: that is what the next sounds are made of.</p>
+  <a class="btn gold coffee" href="#" target="_blank" rel="noopener"><span data-i="cB">Buy me a coffee</span></a>
+  <p class="soon" hidden data-i="soon">Support opens soon.</p>
+  <form method="dialog"><button class="later" data-i="later">Not now, just the download</button></form>
+  <div class="after">
+    <h3 data-i="afterH">Once it has downloaded</h3>
+    <ol id="tySteps"></ol>
+    <p><span data-i="again">Nothing happened?</span> <a id="againLink" href="#" data-i="againL">Download again</a></p>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="cup">
+    <circle cx="96" cy="100" r="92" fill="#efeadc"/><circle cx="96" cy="100" r="78" fill="none" stroke="#d3cdbc" stroke-width="2"/>
+    <rect x="146" y="86" width="48" height="28" rx="14" fill="#f4bf4a"/><rect x="156" y="95" width="28" height="10" rx="5" fill="#efeadc"/>
+    <circle cx="96" cy="100" r="62" fill="#f4bf4a"/><circle cx="96" cy="100" r="54" fill="#1d120b"/>
+    <g fill="none" stroke="#4a3020" stroke-width="1.6"><circle cx="96" cy="100" r="48"/><circle cx="96" cy="100" r="42"/><circle cx="96" cy="100" r="36"/><circle cx="96" cy="100" r="30"/></g>
+    <circle cx="96" cy="100" r="22" fill="#efeadc"/>
+    <g fill="none" stroke-width="5"><path d="M96 80.500a19.500 19.500 0 0 1 16.900 29.250" stroke="#f2574b"/><path d="M112.900 109.750a19.500 19.500 0 0 1-33.800 0" stroke="#f4bf4a"/><path d="M79.100 109.750A19.500 19.500 0 0 1 96 80.500" stroke="#47c46b"/></g>
+    <circle cx="96" cy="100" r="3.500" fill="#1d120b"/>
+  </g>
+</defs></svg>
+<script src="../config.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

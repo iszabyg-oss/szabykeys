@@ -7,12 +7,27 @@
 <meta name="description" content="Ingyenes reggae és dub hangszer Macre és Windowsra: 16 hangszer, szalagecho, rugós zengető, sziréna. Audio Unit, VST3 és önálló program.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Szaby Keys">
-<meta property="og:description" content="Ingyenes reggae és dub hangszer Macre és Windowsra.">
-<meta property="og:image" content="https://iszabyg-oss.github.io/szabykeys/img/og.jpg">
+<meta property="og:description" content="Ingyenes reggae és dub hangszer Macre és Windowsra. / Free reggae and dub instrument for Mac and Windows.">
+<meta property="og:url" content="https://iszabyg-oss.github.io/szabykeys/">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="https://iszabyg-oss.github.io/szabykeys/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iszabyg-oss.github.io/szabykeys/">
+<link rel="alternate" hreflang="hu" href="https://iszabyg-oss.github.io/szabykeys/">
+<link rel="alternate" hreflang="en" href="https://iszabyg-oss.github.io/szabykeys/en/">
+<link rel="alternate" hreflang="x-default" href="https://iszabyg-oss.github.io/szabykeys/en/">
 <link rel="icon" href="img/logo.png">
 <link rel="preload" href="fonts/BricolageExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
+/* a nem magyar latogato az angol oldalra kerul (a keresok nem), az eredeti hivatkozo oldalt a szamlalonak megjegyezzuk */
+(function(){var q=new URLSearchParams(location.search),l=q.get('lang');
+if(!l){try{l=localStorage.getItem('szaby-lang')}catch(e){}}
+if(!l&&!/bot|crawl|spider|slurp|preview|facebookexternalhit/i.test(navigator.userAgent))l=/^hu/i.test(navigator.language||'hu')?'hu':'en';
+if(l!=='en')return;window.GOING=1;q.delete('lang');
+try{if(document.referrer)sessionStorage.setItem('szaby-ref',document.referrer)}catch(e){}
+var s=q.toString();location.replace('en/'+(s?'?'+s:'')+location.hash)})();
 try{var k=localStorage.getItem('szaby-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}
 document.documentElement.classList.add('js');
 </script>
