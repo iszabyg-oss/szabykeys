@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hu" data-skin="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szaby Keys: használati útmutató</title>
+<meta name="description" content="Így használd a Szaby Keyst: telepítés utáni első lépések, hangszerek, dub effektek, Split, színpadi nézet, padok és MIDI Learn.">
+<meta property="og:type" content="article"><meta property="og:title" content="Szaby Keys: használati útmutató"><meta property="og:description" content="Így használd a Szaby Keyst: telepítés utáni első lépések, hangszerek, dub effektek, Split, színpadi nézet, padok és MIDI Learn.">
+<meta property="og:url" content="https://iszabyg-oss.github.io/szabykeys/utmutato/"><meta property="og:image" content="https://iszabyg-oss.github.io/szabykeys/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://iszabyg-oss.github.io/szabykeys/utmutato/">
+<link rel="alternate" hreflang="hu" href="https://iszabyg-oss.github.io/szabykeys/utmutato/"><link rel="alternate" hreflang="en" href="https://iszabyg-oss.github.io/szabykeys/en/guide/"><link rel="alternate" hreflang="x-default" href="https://iszabyg-oss.github.io/szabykeys/en/guide/">
+<link rel="icon" href="../img/logo.png">
+<link rel="stylesheet" href="../style.css">
+<script>try{var k=localStorage.getItem('szaby-skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="../?lang=hu" aria-label="Szaby Keys, Főoldal"><img src="../img/logo.png" width="44" height="44" alt=""><span>Szaby Keys</span></a>
+  <div class="tools gtools"><a class="chip" href="../?lang=hu">Főoldal</a>
+  <button class="chip" id="skin" type="button"><i class="led"></i><span id="skinTxt" data-day="Nappali" data-night="Éjszakai">Nappali</span></button>
+  <a class="chip" id="lang" href="../en/guide/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+  <a class="btn small" href="../?lang=hu#letoltes">Letöltés</a></div>
+</div></header>
+<main id="main" class="wrap guide">
+  <div class="ghead"><h1>Használati útmutató</h1><p class="lead">A felület feliratai angolok, ezért itt is úgy szerepelnek, ahogy a képernyőn látod.</p></div>
+  <nav class="toc" aria-label="Tartalom"><a href="#elso">Az első hang</a><a href="#ablak">Mi hol van?</a><a href="#hangszin">Hangszínek és mentés</a><a href="#hangszerek">Tippek a hangszerekhez</a><a href="#tempo">Tempó</a><a href="#dub">Dub effektek</a><a href="#padok">Padok</a><a href="#split">Split: két hangszer egyszerre</a><a href="#szinpad">Színpadi nézet</a><a href="#midi">MIDI Learn: vezérlés a billentyűzetedről</a><a href="#egyeb">Hangolás, ablak, próba</a></nav>
+  <div class="gbody">
+<section id="elso"><h2>Az első hang</h2>
+<h3>Logic Próban</h3><ol><li>Hozz létre egy új <b class="ui">Software Instrument</b> sávot.</li><li>Az <b class="ui">Instrument</b> helyen válaszd az <b class="ui">AU Instruments</b> menüt, abban a <b class="ui">Szaby</b>, majd a <b class="ui">Szaby Keys</b> sort.</li><li>Játssz a MIDI-billentyűzeten, vagy kattints a képernyőn lévő billentyűkre.</li></ol>
+<h3>Más zeneprogramban</h3><p>Kerestesd meg az új pluginokat, majd tedd a Szaby Keyst egy hangszersávra. Macen és Windowson is VST3 pluginként találod meg.</p>
+<h3>Zeneprogram nélkül</h3><ol><li>Indítsd el a Szaby Keys alkalmazást.</li><li>A bal felső <b class="ui">Options</b> gombnál nyisd meg az <b class="ui">Audio/MIDI Settings</b> ablakot.</li><li>Válaszd ki a hangkártyádat vagy a hangszórót, és pipáld be a MIDI-billentyűzetedet.</li></ol></section>
+<section id="ablak"><h2>Mi hol van?</h2>
+<figure class="gshot"><img class="shot" data-shot="hero" src="../img/hero.webp" srcset="../img/hero-s.webp 1028w, ../img/hero.webp 2056w" sizes="(max-width: 960px) 94vw, 860px" width="2056" height="1596" alt="A Szaby Keys ablaka számokkal megjelölt részekkel"><i class="pin" style="left:50%;top:-0.6%" aria-hidden="true">1</i><i class="pin" style="left:0.2%;top:13%" aria-hidden="true">2</i><i class="pin" style="left:18.9%;top:13%" aria-hidden="true">3</i><i class="pin" style="left:66.5%;top:13%" aria-hidden="true">4</i><i class="pin" style="left:66.5%;top:35.5%" aria-hidden="true">5</i><i class="pin" style="left:0.2%;top:69%" aria-hidden="true">6</i><i class="pin" style="left:0.2%;top:82.7%" aria-hidden="true">7</i><i class="pin" style="left:9.4%;top:97.3%" aria-hidden="true">8</i><i class="pin" style="left:75.2%;top:-1.6%" aria-hidden="true">9</i></figure>
+<ol class="keyed"><li><b>Kijelző:</b> a hangszín, a hangszer és a tempó. Mindhárom kattintható.</li><li><b>Hangszerlista:</b> kattints arra, amelyiken játszani akarsz.</li><li><b>A hangszer saját lapja:</b> itt vannak a csak rá jellemző beállítások.</li><li><b>Sound:</b> a hang formája. A halvány gombok az adott hangszerre nem hatnak.</li><li><b>Dub zone:</b> az effektek.</li><li><b>Padok:</b> hangeffektek vagy a saját hangmintáid.</li><li><b>Billentyűzet:</b> egérrel is játszható, és itt állítod a Splitet.</li><li><b>Alsó sor:</b> hangolás, színek, próbazene, MIDI Learn, ablakméret.</li><li><b>Mentés, Split, színpadi nézet, hangerő.</b></li></ol>
+<p>Bármelyik gombot tekerd az egérrel fel-le. Dupla kattintásra visszaáll az alapértékére. Ha fölé viszed az egeret, rövid angol magyarázatot kapsz.</p></section>
+<section id="hangszin"><h2>Hangszínek és mentés</h2>
+<p>A kijelző felső sorára kattintva megnyílik a hangszínek listája, hangszerek szerint csoportosítva. A mellette lévő nyilakkal egyesével lépkedhetsz.</p>
+<p>Ha átállítottál valamit, és meg akarod tartani, nyomd meg a <b class="ui">Save</b> gombot, és adj neki nevet. A saját hangszíneidet a lista végén, a <b class="ui">My sounds</b> menüben találod. A zeneprogramod a projekttel együtt is elmenti a beállításaidat.</p></section>
+<section id="hangszerek"><h2>Tippek a hangszerekhez</h2>
+<dl class="gd"><div><dt>Bubble organ, Reggae organ</dt><dd>Az <b class="ui">Offbeat pattern</b>, illetve a <b class="ui">Bubble pattern</b> sorban válassz mintát, és tartsd lenyomva az akkordot: a hangszer tempóra lüktet.</dd></div><div><dt>Tonewheel organ</dt><dd>A húzókákat az egérrel húzd lefelé. A forgó hangszóró sebessége a <b class="ui">Rotary speed</b> sorban váltható.</dd></div><div><dt>Skank keys</dt><dd>A feszes offbeathez vedd rövidre a <b class="ui">Decay</b> gombot.</dd></div><div><dt>Clav</dt><dd>A <b class="ui">Mute</b> rövid, tompa hangot ad. A moduláció kerék a wah-t nyitja.</dd></div><div><dt>Grand, Upright, Honky-tonk</dt><dd>A sustain pedál fél állásban is működik, a bal pedál is.</dd></div><div><dt>Dub bass</dt><dd>A mély, tompa roots hanghoz hagyd a <b class="ui">Tone</b> gombot alacsonyan. Csúszó basszusmenethez kapcsold be a <b class="ui">Mono</b> gombot, és emeld a <b class="ui">Glide</b> értékét.</dd></div><div><dt>Skank guitar</dt><dd>Egy billentyű egy teljes akkord. A legalsó billentyűkkel játék közben váltasz: C-2 dúr, C#-2 moll, D-2 szeptim, D#-2 moll szeptim, E-2 felfelé, F-2 lefelé pengetés.</dd></div><div><dt>Roots horns, Horn section</dt><dd>A rövid hang odacsap, a hosszú kinyílik. A C-1 és F-1 közötti billentyűk játék közben váltják az <b class="ui">Articulation</b> sort. A Horn section egy ujjal játszott dallamhoz is hozzárakja a szólamokat.</dd></div><div><dt>Melodica</dt><dd>A moduláció kerékkel erősebben „fújod”. Bekapcsolt <b class="ui">Mono</b> mellett az összekötött hangok egy levegőre szólnak.</dd></div><div><dt>Drums, Percussion</dt><dd>Kattints a padokra. A pad tetején hangosabb, az alján halkabb az ütés. Minden padon ott a MIDI-hangja.</dd></div><div><dt>External 1–4</dt><dd>A <b class="ui">Choose plugin</b> gombbal más hangszer-plugint is betölthetsz, így az is átmegy a dub effekteken. Az első használat előtt futtasd a keresést (<b class="ui">Scan for plugins</b>).</dd></div></dl><p>A billentyűk nevei a Logic számozását követik (középső C = C3). Más programban ugyanez a billentyű egy oktávval feljebb lehet számozva.</p></section>
+<section id="tempo"><h2>Tempó</h2>
+<p>Zeneprogramban a Szaby Keys a dal tempóját követi, ilyenkor a kijelzőn a <b class="ui">SYNC</b> felirat látszik. Önállóan 90 BPM-mel indul.</p>
+<p>A tempót a kijelző jobb alsó sarkában állítod: húzd fel vagy le, vagy kattints rá duplán, és írd be. Az orgonaminták mindig ezt követik. Az echo, a chorus és a phaser akkor, ha a <b class="ui">Tempo sync</b> be van kapcsolva.</p></section>
+<section id="dub"><h2>Dub effektek</h2>
+<p>Minden effekt neve egyben kapcsoló: kattints rá, és a lámpája kigyullad. Alapból mind ki van kapcsolva, csak a „Dub” nevű hangszínek indulnak effektekkel.</p>
+<dl class="gd"><div><dt>Echo</dt><dd>A <b class="ui">Time</b> a visszhang ideje, a pontozott nyolcad a klasszikus dub. A <b class="ui">Feedback</b> az ismétlések száma, a <b class="ui">Mix</b> a hangereje.</dd></div><div><dt>Spring</dt><dd>Rugós zengető, mint a régi erősítőkben.</dd></div><div><dt>Chorus</dt><dd>Szélesít és lágyan hullámoztat.</dd></div><div><dt>Tape</dt><dd>Szalagos telítés: melegebb, kicsit tompább hang.</dd></div><div><dt>Dub filter</dt><dd>A <b class="ui">Dub FX</b> lapon van. Balra tekerve a magasakat, jobbra a mélyeket veszi el. Középen nem szól bele.</dd></div><div><dt>Phaser</dt><dd>Söprő, forgó hangzás, szintén a <b class="ui">Dub FX</b> lapon.</dd></div></dl></section>
+<section id="padok"><h2>Padok</h2>
+<h3>Sound FX</h3><p>Nyolc hangeffekt: sziréna, légkürt, lézer, lövés, bomba, rugócsattanás, echo spin és visszapörgetés. A szirénát, a légkürtöt és az echo spint tartsd nyomva, a többit elég megütni.</p>
+<h3>Sample pads</h3><p>Négy pad a saját hangjaidnak. Húzz rá egy hangfájlt, vagy kattints a padra, és válaszd ki. A pad menüjében (jobb gomb vagy a három pont) állítod a hangerejét, és azt is, hogy melyik billentyű szólaltassa meg.</p><p>A két padsor között a bal oldali gombbal váltasz.</p></section>
+<section id="split"><h2>Split: két hangszer egyszerre</h2>
+<figure class="gshot"><img class="shot" data-shot="split" src="../img/split.webp" srcset="../img/split-s.webp 1028w, ../img/split.webp 2056w" sizes="(max-width: 960px) 94vw, 860px" width="2056" height="1596" alt="Osztott billentyűzet: bal oldalon basszus, jobb oldalon zongora"></figure>
+<ol><li>Nyomd meg a <b class="ui">Split</b> gombot. A mostani hangszered a felső részen marad, az alsó üres.</li><li>Válassz hangszert a listából az üres részhez.</li><li>Az osztópontot húzd a billentyűzet fölötti sávon, vagy nyomd meg a <b class="ui">Set key</b> gombot, és üsd le azt a billentyűt, ahol váltani akarsz.</li></ol>
+<p>A sávon a hangszer nevére kattintva külön hangerőt és transzponálást adsz a két résznek. A két nyíllal helyet cserélnek.</p></section>
+<section id="szinpad"><h2>Színpadi nézet</h2>
+<figure class="gshot"><img class="shot" data-shot="stage" src="../img/stage.webp" srcset="../img/stage-s.webp 1028w, ../img/stage.webp 2056w" sizes="(max-width: 960px) 94vw, 860px" width="2056" height="1596" alt="Színpadi nézet: dallista, dalszöveg és akkordok"></figure>
+<p>Az <b class="ui">On the stage</b> gomb a koncerthez való nézetet nyitja meg: 17 dal, mindegyikhez legfeljebb 8 hang, nagy betűs szöveggel és akkordokkal.</p>
+<ol><li>Válassz egy dalt a listából, írd be a címét, és jobbra a szöveget, akkordokat.</li><li>Állítsd be a hangot, majd nyomd meg a <b class="ui">Store sound</b> gombot. További hangot az <b class="ui">+ Add sound</b> sorral adsz hozzá.</li><li>Koncerten a <b class="ui">Next</b> gombbal lépsz: előbb a dal következő hangjára, aztán a következő dalra.</li></ol>
+<p>A teljes listát az <b class="ui">Open / Save</b> gombbal fájlba is mentheted. A dalok MIDI Program Change üzenettel is válthatók (1–17).</p></section>
+<section id="midi"><h2>MIDI Learn: vezérlés a billentyűzetedről</h2>
+<ol><li>Lent nyomd meg a <b class="ui">MIDI Learn</b> gombot.</li><li>Kattints arra a gombra, padra vagy dalra, amelyiket vezérelni akarod.</li><li>Tekerj el egy gombot, vagy nyomj le egy billentyűt a MIDI-billentyűzeteden. Ezzel össze is kapcsoltad őket.</li><li>A végén nyomd meg a <b class="ui">Done</b> gombot.</li></ol><p>Ha meg akarsz szüntetni egy hozzárendelést, MIDI Learn módban kattints rá a jobb gombbal. Jó ötlet egy lábkapcsolóra tenni a <b class="ui">Next</b> gombot, egy szabad billentyűre pedig a szirénát.</p></section>
+<section id="egyeb"><h2>Hangolás, ablak, próba</h2>
+<dl class="gd"><div><dt>Tune</dt><dd>Az egész hangszert a zenekarhoz hangolja, 427 és 453 Hz között. Az <b class="ui">A 440</b> gomb visszaállítja.</dd></div><div><dt>Day mode, Night mode</dt><dd>Világos vagy sötét felület. Minden Szaby Keys ablakra érvényes.</dd></div><div><dt>Soundcheck</dt><dd>Körbejátszik egy próbazenét, hogy beállítsd a hangosítást. Újabb kattintásra leáll.</dd></div><div><dt>Resize panels</dt><dd>A panelek közti kék fogantyúkkal átméretezed a részeket.</dd></div><div><dt>100 %</dt><dd>Az ablak mérete, 60 és 300 % között. A jobb alsó sarkát is húzhatod.</dd></div></dl></section>
+<section class="gend"><h2>Elakadtál, vagy hiányzik valami?</h2><p>Írd meg a véleményeknél, ott válaszolni is tudok.</p><a class="btn" href="../?lang=hu#velemenyek">Írok Szabynak</a></section>
+  </div>
+</main>
+<script src="../config.js"></script>
+<script src="../guide.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@ const load = k => { try { return localStorage.getItem(k); } catch { return null;
 
 /* ---------- szovegek: a magyar a HTML-ben van, az angol itt ---------- */
 const EN = {
-  skip: 'Skip to content', n1: 'Video', n2: 'Instruments', n3: 'Dub effects', n4: 'On stage', n5: 'Questions', n6: 'Reviews', menu: 'Menu', dl: 'Download',
+  skip: 'Skip to content', n1: 'Video', n2: 'Instruments', n3: 'Dub effects', n4: 'On stage', n5: 'Questions', n6: 'Reviews', n7: 'Guide', menu: 'Menu', dl: 'Download',
   h1: 'The whole reggae band under your fingers.',
   lead: 'Bubble organ, skank keys, roots bass, horns, drums and a full dub desk. A free instrument for Mac and Windows.',
   cta1: 'Download free', cta2: 'Watch the video',
@@ -319,6 +319,7 @@ async function solve() {
 const prepare = () => { if (!chal || Date.now() - chalAt > 6e6) { chal = solve(); chal.catch(() => chal = null); } return chal; };
 if (api) {
   $('#velemenyek').hidden = false; $('nav a[href="#velemenyek"]').hidden = false; $('#privRev').hidden = false;
+  if (location.hash === '#velemenyek') addEventListener('load', () => $('#velemenyek').scrollIntoView({ behavior: 'instant' }));
   for (let n = 1; n <= 5; n++) { const l = el('label', '', '★'), i = el('input'); i.type = 'radio'; i.name = 'stars'; i.value = n; l.prepend(i); $('#stars').append(l); }
   $('#rvOs').value = isWin ? 'win' : isMac ? 'mac' : '';
   const form = $('#revForm');
