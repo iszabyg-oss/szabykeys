@@ -13,7 +13,7 @@ const EN = {
   cta1: 'Download free', cta2: 'Watch the video',
   fine: 'Works in Logic Pro, Ableton Live, Cubase, Reaper and other hosts, or on its own.',
   heroAlt: 'The Szaby Keys window: instrument list, drum pads, dub effects and keyboard',
-  vH: 'See what it does', vP: 'Every sound in the video comes from Szaby Keys. The narration is in Hungarian.',
+  vH: 'See what it does', vP: 'Every sound in the video comes from Szaby Keys.',
   rmH: 'Free reggae MIDI pack', rmP: 'Five ready-made grooves, all at 90 BPM. Drag them into your music software and build your own song. Everything you hear here is played by Szaby Keys.',
   rm1: 'The classic roots beat: the drum drops on beats two and four, with a melodica on top.', rm2: 'Driving kick and snare, a walking bass line and horns.', rm3: 'A marching kick all the way, heavy bass and dub melodica.', rm4: 'Soft seventh chords, piano and saxophone.', rm5: 'A bass line you can sing, piano and horns in two parts.',
   rmF: '16 bars each, with a verse and a chorus. Drums, bass, skank, organ and lead come as separate files, plus eight drum fills. Use them freely in your own music.', rmD: 'Download the MIDI pack', rmL: 'How is a reggae groove built? A lesson you can hear, part by part',
@@ -230,10 +230,11 @@ FX.forEach(([n, c, d]) => {
   $('#pads').append(b);
 });
 
-/* ---------- video: telefonon az allo valtozat ---------- */
-const v = $('#promo'), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+/* ---------- video: magyarul telefonon az allo valtozat; angolul mindig az angol kommentaros fekvo ---------- */
+const v = $('#promo'), tall = lang === 'hu' && matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 $('.screen').classList.toggle('tall', tall);
-v.poster = `${UP}img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `${UP}media/promo-${tall ? 'tall' : 'wide'}.mp4`;
+const film = lang === 'en' ? 'wide-en' : tall ? 'tall' : 'wide';
+v.poster = `${UP}img/poster-${film}.webp`; v.src = `${UP}media/promo-${film}.mp4`;
 v.onplay = () => { halt(); abStop(); window.KEYS?.stop(); };
 
 /* a keys.js (billentyuzet) ezeket hasznalja */
