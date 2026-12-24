@@ -14,6 +14,9 @@ const EN = {
   fine: 'Works in Logic Pro, Ableton Live, Cubase, Reaper and other hosts, or on its own.',
   heroAlt: 'The Szaby Keys window: instrument list, drum pads, dub effects and keyboard',
   vH: 'See what it does', vP: 'Every sound in the video comes from Szaby Keys. The narration is in Hungarian.',
+  rmH: 'Free reggae MIDI pack', rmP: 'Five ready-made grooves, all at 90 BPM. Drag them into your music software and build your own song. Everything you hear here is played by Szaby Keys.',
+  rm1: 'The classic roots beat: the drum drops on beats two and four, with a melodica on top.', rm2: 'Driving kick and snare, a walking bass line and horns.', rm3: 'A marching kick all the way, heavy bass and dub melodica.', rm4: 'Soft seventh chords, piano and saxophone.', rm5: 'A bass line you can sing, piano and horns in two parts.',
+  rmF: '16 bars each, with a verse and a chorus. Drums, bass, skank, organ and lead come as separate files, plus eight drum fills. Use them freely in your own music.', rmD: 'Download the MIDI pack',
   kH: 'Play it!', kP: 'These sounds come from the plugin. Start the drum beat, pick an instrument and play along with your mouse, your fingers or the computer keys.',
   kI: 'Instrument on the keyboard', kB: 'Drum beat', kO: 'Octave', kL: 'Lower octave', kU: 'Higher octave', kK: 'Keyboard, playable from the A key to the right',
   kF: 'The plugin has 16 instruments, a full keyboard and the dub effects.', kLoad: 'Loading the sounds…', kErr: 'The sounds could not be loaded. Press a key to try again.',
@@ -234,7 +237,7 @@ v.poster = `${UP}img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `${UP}media
 v.onplay = () => { halt(); abStop(); window.KEYS?.stop(); };
 
 /* a keys.js (billentyuzet) ezeket hasznalja */
-window.SZK = { tr, UP, lang, audio: () => (audio(), ctx), quiet: () => { if (playing) halt(); abStop(); if (!v.paused) v.pause(); } };
+window.SZK = { tr, UP, lang, count: n => count(n), audio: () => (audio(), ctx), quiet: () => { if (playing) halt(); abStop(); if (!v.paused) v.pause(); } };
 
 /* ---------- latogatoszamlalo (GoatCounter, suti nelkul; csak ha a config.js-ben van kod) ---------- */
 const count = name => { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };
