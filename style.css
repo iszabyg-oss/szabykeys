@@ -178,6 +178,12 @@ details p{padding:0 0 24px;color:var(--silver)}
 .support p{margin:16px 0 26px;font-size:1.2rem}
 footer{padding-block:44px;display:grid;gap:10px;font-size:1rem;color:var(--silver)}footer p{max-width:90ch}footer strong{color:var(--ink)}
 
+/* lebego kave gomb */
+.float{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 20px 6px 16px;border-radius:28px;background:#f4bf4a;color:#1d120b;font-weight:700;font-size:1.06rem;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .2s,opacity .2s,visibility .2s}
+.float svg{width:32px;height:32px;flex:none;fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}.float .short{display:none}
+.float:hover{filter:brightness(1.07)}.float:hover svg{transform:rotate(-12deg)}.float svg{transition:transform .2s}
+.float.away{opacity:0;visibility:hidden;transform:translateY(20px)}
+
 /* koszono ablak */
 dialog{margin:auto;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line);border-radius:26px;background:var(--console);color:var(--ink);padding:32px clamp(20px,5vw,40px) 28px;text-align:center;box-shadow:0 40px 100px #000a}
 dialog::backdrop{background:rgba(4,8,7,.78)}
@@ -210,6 +216,7 @@ dialog .btn{width:100%;min-height:60px;font-size:1.25rem}
 }
 @media(max-width:700px){
   body{font-size:1.06rem}
+  .float{gap:8px;min-height:48px;padding:4px 16px 4px 12px;right:14px;bottom:14px}.float svg{width:26px;height:26px}.float .long{display:none}.float .short{display:inline}
   .top-in{gap:8px;min-height:64px}.brand span{display:none}.brand img{width:40px;height:40px}
   #skin{padding:0;width:44px;justify-content:center}#skinTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .cta .btn{flex:1 1 100%}

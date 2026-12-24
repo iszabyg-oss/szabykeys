@@ -51,7 +51,7 @@ const EN = {
   rvBusy: 'Sending…', rvOne: 'rating', rvMany: 'ratings', rvStar: 'stars out of 5',
   e_stars: 'Choose the stars first.', e_link: 'Links are not accepted. Take the link out and send it again.', e_long: 'That is too long: up to 1000 characters for the review, 40 for the name.',
   e_dup: 'Exactly this text has already been posted.', e_limit: 'Too many ratings came from here today. Try again tomorrow.', e_any: 'It could not be sent. Please try again.',
-  cH: 'Like it? Buy me a coffee.', cP: 'Szaby Keys is made by a reggae musician. Every coffee helps new sounds and fixes happen.', cB: 'Buy me a coffee', soon: 'Support opens soon.',
+  cH: 'Like it? Buy me a coffee.', cP: 'Szaby Keys is made by a reggae musician. Every coffee helps new sounds and fixes happen.', cB: 'Buy me a coffee', cF: 'Buy me a coffee', cS: 'Coffee', soon: 'Support opens soon.',
   credits: 'Samples: Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened); Versilian Studios, Karoryfer Samples and Adequate Sounds (CC0). Fonts: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). Product names are trademarks of their owners.',
   priv: 'This page uses no cookies and does not track you.',
   privC: 'This page uses no cookies. Visits and clicks on the download and support buttons are counted anonymously by <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: the referring site, country, browser and screen size.',
@@ -255,8 +255,11 @@ $$('.dl').forEach(a => {
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 $$('.coffee').forEach(a => {
   if (C.coffee) { a.href = 'https://buymeacoffee.com/' + encodeURIComponent(C.coffee); a.addEventListener('click', () => count('kave')); }
-  else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.nextElementSibling.hidden = false; }
+  else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); if (a.id === 'float') a.hidden = true; else a.nextElementSibling.hidden = false; }
 });
+/* a lebego gomb eltunik, amikor a nagy kave resz vagy a lablec latszik */
+const seen = new Set(), fio = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); $('#float').classList.toggle('away', seen.size > 0); });
+[$('.support'), $('footer')].forEach(e => fio.observe(e));
 $('#ver').textContent = C.version;
 
 /* ---------- velemenyek (reviews/: Cloudflare Worker); csak ha a config.js-ben van cim ---------- */
