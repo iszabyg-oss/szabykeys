@@ -14,6 +14,9 @@ const EN = {
   fine: 'Works in Logic Pro, Ableton Live, Cubase, Reaper and other hosts, or on its own.',
   heroAlt: 'The Szaby Keys window: instrument list, drum pads, dub effects and keyboard',
   vH: 'See what it does', vP: 'Every sound in the video comes from Szaby Keys. The narration is in Hungarian.',
+  kH: 'Play it!', kP: 'These sounds come from the plugin. Start the drum beat, pick an instrument and play along with your mouse, your fingers or the computer keys.',
+  kI: 'Instrument on the keyboard', kB: 'Drum beat', kO: 'Octave', kL: 'Lower octave', kU: 'Higher octave', kK: 'Keyboard, playable from the A key to the right',
+  kF: 'The plugin has 16 instruments, a full keyboard and the dub effects.', kLoad: 'Loading the sounds…', kErr: 'The sounds could not be loaded. Press a key to try again.',
   iH: 'Pick an instrument and listen', iP: '16 instruments and more than 80 presets. These recordings have no effects on them: this is what comes out of the plugin.',
   prev: 'Previous instrument', next: 'Next instrument',
   dH: 'Then bring in the dub', dP: 'Tape echo, spring reverb, tape drive, chorus, phaser and a sweeping dub filter. Each has its own switch, and they follow the tempo of your song.',
@@ -64,7 +67,7 @@ const EN = {
   close: 'Close', tyH: 'Your download is starting', tyP: 'Szaby Keys is free. If you enjoy it, buy me a coffee: that is what the next sounds are made of.',
   later: 'Not now, just the download', afterH: 'Once it has downloaded', again: 'Nothing happened?', againL: 'Download again', os2t: 'Mac, Intel'
 };
-const HU = { stop: 'Megállítás', day: 'Nappali', night: 'Éjszakai',
+const HU = { stop: 'Megállítás', kLoad: 'Hangok betöltése…', kErr: 'A hangok nem töltődtek be. Nyomj meg egy billentyűt, és újra megpróbálja.', day: 'Nappali', night: 'Éjszakai',
   rvEmpty: 'Még nincs írásos vélemény. A tiéd lehet az első.', rvDown: 'A vélemények most nem tölthetők be. Próbáld meg később.', rvAnon: 'Névtelen', rvReply: 'Szaby G válasza',
   rvBusy: 'Küldés…', rvOne: 'értékelés', rvMany: 'értékelés', rvStar: 'csillag az 5-ből',
   e_stars: 'Előbb válaszd ki a csillagokat.', e_link: 'Linket nem fogadunk el. Vedd ki a szövegből, és küldd el újra.', e_long: 'Túl hosszú: a vélemény legfeljebb 1000, a név 40 karakter lehet.',
@@ -131,7 +134,7 @@ function audio() {
   if (ctx.state !== 'running') ctx.resume();
 }
 function start() {
-  audio(); abStop(); $('#promo').pause();
+  audio(); abStop(); window.KEYS?.stop(); $('#promo').pause();
   const src = `audio/${INST[cur][0]}.m4a`;
   if (!au.src.endsWith(src)) au.src = UP + src;
   playing = true; label(); au.play().catch(e => { if (e.name !== 'AbortError') halt(); });
@@ -185,7 +188,7 @@ deckImg.addEventListener('load', vinyl);
 /* szaraz / dub: ket egyszerre futo felvetel, csak a hangerejuk valt */
 let ab = null, abLoad, wet = false;
 async function abStart() {
-  audio(); halt(); $('#promo').pause();
+  audio(); halt(); window.KEYS?.stop(); $('#promo').pause();
   abLoad ??= Promise.all(['ab-dry', 'ab-dub'].map(f => fetch(`${UP}audio/${f}.m4a`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))));
   let bufs; try { bufs = await abLoad; } catch { abLoad = null; return; }
   if (ab) return;
@@ -228,7 +231,10 @@ FX.forEach(([n, c, d]) => {
 const v = $('#promo'), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 $('.screen').classList.toggle('tall', tall);
 v.poster = `${UP}img/poster-${tall ? 'tall' : 'wide'}.webp`; v.src = `${UP}media/promo-${tall ? 'tall' : 'wide'}.mp4`;
-v.onplay = () => { halt(); abStop(); };
+v.onplay = () => { halt(); abStop(); window.KEYS?.stop(); };
+
+/* a keys.js (billentyuzet) ezeket hasznalja */
+window.SZK = { tr, UP, lang, audio: () => (audio(), ctx), quiet: () => { if (playing) halt(); abStop(); if (!v.paused) v.pause(); } };
 
 /* ---------- latogatoszamlalo (GoatCounter, suti nelkul; csak ha a config.js-ben van kod) ---------- */
 const count = name => { try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {} };

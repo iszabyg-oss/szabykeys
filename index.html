@@ -82,6 +82,31 @@ document.documentElement.classList.add('js');
   </div>
 </section>
 
+<section id="jatek" class="wrap">
+  <div class="head">
+    <h2 data-i="kH">Játssz rajta!</h2>
+    <p data-i="kP">Ezek a hangok a pluginből valók. Indítsd el a dobalapot, válassz hangszert, és játssz rá egérrel, ujjal vagy a számítógép billentyűivel.</p>
+  </div>
+  <div class="padbox keybox">
+    <div class="kbar">
+      <div class="kinst" id="kInst" role="group" aria-label="Hangszer a billentyűzeten" data-i-label="kI"></div>
+      <div class="ktog">
+        <button class="chip" id="kBeat" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><span data-i="kB">Dobalap</span></button>
+        <button class="chip" id="kEcho" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>Echo</button>
+      </div>
+    </div>
+    <div class="seg koct" id="kOct" role="group" aria-label="Oktáv" data-i-label="kO" hidden>
+      <button type="button" id="kLo" aria-pressed="true" data-i="kL">Mélyebb oktáv</button>
+      <button type="button" id="kHi" aria-pressed="false" data-i="kU">Magasabb oktáv</button>
+    </div>
+    <div id="kb" role="group" aria-label="Billentyűzet, az A betűtől jobbra játszható" data-i-label="kK"></div>
+    <div class="kfoot">
+      <p><span data-i="kF">A pluginben 16 hangszer van, teljes billentyűzettel és dub effektekkel.</span> <span class="msg" id="kMsg" role="status"></span></p>
+      <a class="btn" href="#letoltes" data-i="cta1">Letöltés ingyen</a>
+    </div>
+  </div>
+</section>
+
 <section id="hangszerek" class="wrap">
   <div class="head">
     <h2 data-i="iH">Válassz hangszert, és hallgasd meg</h2>
@@ -308,5 +333,6 @@ document.documentElement.classList.add('js');
 </defs></svg>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="keys.js"></script>
 </body>
 </html>

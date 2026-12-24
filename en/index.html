@@ -75,6 +75,31 @@ document.documentElement.classList.add('js');
   </div>
 </section>
 
+<section id="jatek" class="wrap">
+  <div class="head">
+    <h2 data-i="kH">Play it!</h2>
+    <p data-i="kP">These sounds come from the plugin. Start the drum beat, pick an instrument and play along with your mouse, your fingers or the computer keys.</p>
+  </div>
+  <div class="padbox keybox">
+    <div class="kbar">
+      <div class="kinst" id="kInst" role="group" aria-label="Instrument on the keyboard" data-i-label="kI"></div>
+      <div class="ktog">
+        <button class="chip" id="kBeat" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span><span data-i="kB">Drum beat</span></button>
+        <button class="chip" id="kEcho" type="button" aria-pressed="false"><span class="led" aria-hidden="true"></span>Echo</button>
+      </div>
+    </div>
+    <div class="seg koct" id="kOct" role="group" aria-label="Octave" data-i-label="kO" hidden>
+      <button type="button" id="kLo" aria-pressed="true" data-i="kL">Lower octave</button>
+      <button type="button" id="kHi" aria-pressed="false" data-i="kU">Higher octave</button>
+    </div>
+    <div id="kb" role="group" aria-label="Keyboard, playable from the A key to the right" data-i-label="kK"></div>
+    <div class="kfoot">
+      <p><span data-i="kF">The plugin has 16 instruments, a full keyboard and the dub effects.</span> <span class="msg" id="kMsg" role="status"></span></p>
+      <a class="btn" href="#letoltes" data-i="cta1">Download free</a>
+    </div>
+  </div>
+</section>
+
 <section id="hangszerek" class="wrap">
   <div class="head">
     <h2 data-i="iH">Pick an instrument and listen</h2>
@@ -301,5 +326,6 @@ document.documentElement.classList.add('js');
 </defs></svg>
 <script src="../config.js"></script>
 <script src="../app.js"></script>
+<script src="../keys.js"></script>
 </body>
 </html>
