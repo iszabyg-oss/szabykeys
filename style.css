@@ -247,8 +247,8 @@ dialog .btn{width:100%;min-height:60px;font-size:1.25rem}
 @media(min-width:1181px) and (max-width:1340px){.top nav a{padding-inline:8px;font-size:1rem}.top .brand span{font-size:1.2rem}}
 @media(max-width:1180px){
   .burger{display:inline-flex}.tools{margin-left:auto}
-  nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:12px clamp(16px,3vw,48px) 20px;background:var(--console);border-bottom:1px solid var(--line)}
-  nav.open{display:flex}nav a{font-size:1.25rem;padding:13px 12px}
+  #nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:12px clamp(16px,3vw,48px) 20px;background:var(--console);border-bottom:1px solid var(--line)}
+  #nav.open{display:flex}#nav a{font-size:1.25rem;padding:13px 12px}
 }
 @media(max-width:960px){
   .guide{grid-template-columns:minmax(0,1fr)}.toc{position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-bottom:44px;padding:0;background:none;border:0}.toc a{font-size:1.06rem;background:var(--console);border:1px solid var(--line)}
