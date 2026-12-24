@@ -4,6 +4,8 @@ window.SZABY = {
   coffee: 'SzabyG',
   // GoatCounter kód (a <kód>.goatcounter.com első része). Amíg üres, az oldal semmit nem számol.
   counter: 'szabykeys',
+  // A vélemények kiszolgálója (https://….workers.dev). Amíg üres, a Vélemények rész nem látszik.
+  reviews: 'https://szabykeys-velemenyek.szabykeys-velemenyek.workers.dev',
   version: '1.1.1',
   // A telepítők helye (GitHub Releases)
   base: 'https://github.com/iszabyg-oss/szabykeys/releases/download/v1.1.1/',

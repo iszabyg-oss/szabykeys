@@ -28,6 +28,7 @@ document.documentElement.classList.add('js');
       <a href="#hangszerek" data-i="n2">Hangszerek</a>
       <a href="#dub" data-i="n3">Dub effektek</a>
       <a href="#szinpad" data-i="n4">Színpadon</a>
+      <a href="#velemenyek" data-i="n6" hidden>Vélemények</a>
       <a href="#kerdesek" data-i="n5">Kérdések</a>
     </nav>
     <div class="tools">
@@ -179,6 +180,44 @@ document.documentElement.classList.add('js');
   </div>
 </section>
 
+<section id="velemenyek" class="wrap" hidden>
+  <div class="head">
+    <h2 data-i="rH">Vélemények</h2>
+    <p data-i="rP">Kipróbáltad? Mondd el, milyen. Regisztráció nem kell, az értékelésed azonnal megjelenik.</p>
+  </div>
+  <div class="rev">
+    <div class="rev-side">
+      <div class="score" id="score" hidden>
+        <b id="avg"></b>
+        <div><span class="st" id="avgSt" role="img"></span><span id="cnt"></span></div>
+        <ul class="bars" id="bars"></ul>
+      </div>
+      <form id="revForm" novalidate>
+        <fieldset class="pick">
+          <legend data-i="rQ">Hány csillagot adsz?</legend>
+          <div class="stars" id="stars"></div>
+        </fieldset>
+        <label for="rvName" data-i="rN">Neved (nem kötelező)</label>
+        <input id="rvName" maxlength="40" autocomplete="nickname">
+        <label for="rvText" data-i="rT">Véleményed (nem kötelező)</label>
+        <textarea id="rvText" rows="5" maxlength="1000"></textarea>
+        <label for="rvOs" data-i="rO">Min használod? (nem kötelező)</label>
+        <select id="rvOs"><option value="" data-i="rO0">Nem mondom meg</option><option value="mac">Mac</option><option value="win">Windows</option></select>
+        <div class="trap" aria-hidden="true"><label for="rvWeb">Website</label><input id="rvWeb" tabindex="-1" autocomplete="off"></div>
+        <p class="msg" id="rvMsg" role="alert"></p>
+        <button class="btn" id="rvSend" data-i="rS">Elküldöm</button>
+        <p class="fine" data-i="rF">E-mail-címet nem kérünk. A név és a vélemény nyilvános. A linkes szövegeket a robotok miatt nem fogadjuk el.</p>
+      </form>
+      <div class="done" id="revDone" tabindex="-1" hidden><h3 data-i="rD">Köszönöm az értékelést!</h3><p data-i="rDp">Már számít az átlagba.</p></div>
+    </div>
+    <div class="rev-list">
+      <p class="empty" id="revEmpty" hidden></p>
+      <ol id="revList"></ol>
+      <button class="btn ghost" id="revMore" type="button" data-i="rM" hidden>Régebbiek</button>
+    </div>
+  </div>
+</section>
+
 <section id="kerdesek" class="wrap faq">
   <h2 data-i="qH">Gyakori kérdések</h2>
   <div>
@@ -208,6 +247,7 @@ document.documentElement.classList.add('js');
   <p data-i="credits">Hangminták: Salamander Grand Piano, Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, rövidítve); Versilian Studios, Karoryfer Samples és Adequate Sounds (CC0). Betűk: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). A programnevek a tulajdonosaik védjegyei.</p>
   <p data-i="priv" id="privOff">Az oldal nem használ sütit és nem követ.</p>
   <p data-i="privC" id="privOn" hidden>Az oldal nem használ sütit. A látogatásokat és a letöltés és a támogatás gomb megnyomását név nélkül számolja a <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: melyik oldalról, melyik országból, milyen böngészővel és képernyőmérettel jönnek.</p>
+  <p data-i="privR" id="privRev" hidden>A véleményeknél azt tároljuk, amit beírsz, az időpontot és az oldal nyelvét, a Cloudflare kiszolgálóján. A robotok kiszűréséhez az IP-címből naponta változó kód készül, amit éjfél után törlünk. Ha töröltetnéd a véleményed, írj egy új értékelésben vagy a YouTube-videó alatt.</p>
 </footer>
 
 <dialog id="thanks" aria-labelledby="tyH">

@@ -6,7 +6,7 @@ const load = k => { try { return localStorage.getItem(k); } catch { return null;
 
 /* ---------- szovegek: a magyar a HTML-ben van, az angol itt ---------- */
 const EN = {
-  skip: 'Skip to content', n1: 'Video', n2: 'Instruments', n3: 'Dub effects', n4: 'On stage', n5: 'Questions', menu: 'Menu', dl: 'Download',
+  skip: 'Skip to content', n1: 'Video', n2: 'Instruments', n3: 'Dub effects', n4: 'On stage', n5: 'Questions', n6: 'Reviews', menu: 'Menu', dl: 'Download',
   h1: 'The whole reggae band under your fingers.',
   lead: 'Bubble organ, skank keys, roots bass, horns, drums and a full dub desk. A free instrument for Mac and Windows.',
   cta1: 'Download free', cta2: 'Watch the video',
@@ -42,6 +42,15 @@ const EN = {
   q3: 'I cannot see the plugin in Logic Pro. What now?', a3: 'Quit Logic and open it again. If it is still missing, open the Plug-in Manager in Settings, find Szaby Keys and rescan it.',
   q4: 'Do I need music software or a MIDI keyboard?', a4: 'No music software needed: it also runs as a standalone app. You can play the on-screen keys with the mouse, but a MIDI keyboard is where it comes alive.',
   q5: 'Why is the download so large?', a5: 'It contains recordings of real instruments: pianos, horns, drums, percussion, bass guitar and melodica.',
+  rH: 'Reviews', rP: 'Tried it? Tell us how it is. No sign-up, and your rating appears right away.',
+  rQ: 'How many stars?', rN: 'Your name (optional)', rT: 'Your review (optional)', rO: 'What do you run it on? (optional)', rO0: 'Rather not say', rS: 'Send',
+  rF: 'We do not ask for your email. Your name and review are public. Because of bots, text with links is not accepted.',
+  rD: 'Thank you for the rating!', rDp: 'It already counts towards the average.', rM: 'Older reviews',
+  privR: 'For reviews we store what you type, the time and the page language, on Cloudflare. To keep bots out, your IP address is turned into a code that changes daily and is deleted after midnight. To have your review removed, say so in a new rating or under the YouTube video.',
+  rvEmpty: 'No written reviews yet. Yours could be the first.', rvDown: 'Reviews cannot be loaded right now. Please try again later.', rvAnon: 'Anonymous', rvReply: 'Reply from Szaby G',
+  rvBusy: 'Sending…', rvOne: 'rating', rvMany: 'ratings', rvStar: 'stars out of 5',
+  e_stars: 'Choose the stars first.', e_link: 'Links are not accepted. Take the link out and send it again.', e_long: 'That is too long: up to 1000 characters for the review, 40 for the name.',
+  e_dup: 'Exactly this text has already been posted.', e_limit: 'Too many ratings came from here today. Try again tomorrow.', e_any: 'It could not be sent. Please try again.',
   cH: 'Like it? Buy me a coffee.', cP: 'Szaby Keys is made by a reggae musician. Every coffee helps new sounds and fixes happen.', cB: 'Buy me a coffee', soon: 'Support opens soon.',
   credits: 'Samples: Salamander Grand Piano by Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, shortened); Versilian Studios, Karoryfer Samples and Adequate Sounds (CC0). Fonts: Bricolage Grotesque, Barlow, DotGothic16 (SIL OFL). Product names are trademarks of their owners.',
   priv: 'This page uses no cookies and does not track you.',
@@ -50,7 +59,11 @@ const EN = {
   close: 'Close', tyH: 'Your download is starting', tyP: 'Szaby Keys is free. If you enjoy it, buy me a coffee: that is what the next sounds are made of.',
   later: 'Not now, just the download', afterH: 'Once it has downloaded', again: 'Nothing happened?', againL: 'Download again', os2t: 'Mac, Intel'
 };
-const HU = { stop: 'Megállítás', day: 'Nappali', night: 'Éjszakai' };
+const HU = { stop: 'Megállítás', day: 'Nappali', night: 'Éjszakai',
+  rvEmpty: 'Még nincs írásos vélemény. A tiéd lehet az első.', rvDown: 'A vélemények most nem tölthetők be. Próbáld meg később.', rvAnon: 'Névtelen', rvReply: 'Szaby G válasza',
+  rvBusy: 'Küldés…', rvOne: 'értékelés', rvMany: 'értékelés', rvStar: 'csillag az 5-ből',
+  e_stars: 'Előbb válaszd ki a csillagokat.', e_link: 'Linket nem fogadunk el. Vedd ki a szövegből, és küldd el újra.', e_long: 'Túl hosszú: a vélemény legfeljebb 1000, a név 40 karakter lehet.',
+  e_dup: 'Pontosan ezt a szöveget már beküldték.', e_limit: 'Innen ma már több értékelés érkezett. Holnap újra lehet.', e_any: 'Nem sikerült elküldeni. Próbáld meg újra.' };
 $$('[data-i]').forEach(e => HU[e.dataset.i] ??= e.innerHTML);
 $$('[data-i-alt]').forEach(e => HU[e.dataset.iAlt] = e.alt);
 $$('[data-i-label]').forEach(e => HU[e.dataset.iLabel] ??= e.getAttribute('aria-label'));
@@ -246,6 +259,76 @@ $$('.coffee').forEach(a => {
 });
 $('#ver').textContent = C.version;
 
+/* ---------- velemenyek (reviews/: Cloudflare Worker); csak ha a config.js-ben van cim ---------- */
+const api = local ? 'http://localhost:8787' : C.reviews;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let rv = null, rvItems = [], chal = null, chalAt = 0, sending = false, rvErr = '';
+const starRow = n => { const s = el('span', 'st', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${n} ${tr('rvStar')}`); return s; };
+function drawReviews() {
+  if (!api) return;
+  $$('#stars input').forEach(i => i.setAttribute('aria-label', `${i.value} ${tr('rvStar')}`));
+  $('#rvSend').textContent = tr(sending ? 'rvBusy' : 'rS'); $('#rvMsg').textContent = rvErr && tr(rvErr);
+  const empty = $('#revEmpty'); empty.hidden = !rv || rvItems.length > 0;
+  if (rv) empty.textContent = tr(rv.down ? 'rvDown' : 'rvEmpty');
+  $('#score').hidden = !rv?.count; $('#revMore').hidden = !rv?.more;
+  if (rv?.count) {
+    const a = rv.avg.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $('#avg').textContent = a; $('#avgSt').textContent = '★★★★★'; $('#avgSt').style.setProperty('--p', rv.avg / 5 * 100 + '%');
+    $('#avgSt').setAttribute('aria-label', `${a} ${tr('rvStar')}`); $('#cnt').textContent = `${rv.count} ${tr(rv.count === 1 ? 'rvOne' : 'rvMany')}`;
+    $('#bars').replaceChildren(...[5, 4, 3, 2, 1].map(n => { const l = el('li'), i = el('i'); i.style.setProperty('--w', rv.dist[n - 1] / rv.count); l.append(el('span', '', n + ' ★'), i, el('span', '', rv.dist[n - 1])); return l; }));
+  }
+  const date = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'long', day: 'numeric' });
+  $('#revList').replaceChildren(...rvItems.map(x => {
+    const l = el('li'), h = el('div', 'who'); h.append(starRow(x.stars), el('b', '', x.name || tr('rvAnon')), el('span', '', [{ mac: 'Mac', win: 'Windows' }[x.os], date.format(x.created)].filter(Boolean).join(', ')));
+    const t = el('p', 'say', x.text); t.lang = x.lang; l.append(h, t);
+    if (x.reply) { const r = el('div', 'reply'); r.append(el('b', '', tr('rvReply')), el('p', 'say', x.reply)); l.append(r); }
+    return l;
+  }));
+}
+const rvGet = async p => { const r = await fetch(api + p); if (!r.ok) throw r.status; return r.json(); };
+async function loadReviews(older) {
+  try {
+    const j = await rvGet('/api/reviews' + (older && rvItems.length ? '?before=' + rvItems.at(-1).id : ''));
+    rvItems = older ? rvItems.concat(j.items) : j.items; rv = j;
+  } catch { if (!older) { rv = { down: true }; rvItems = []; } }
+  drawReviews();
+}
+/* robotszures: a bongeszo egy kis szamitast vegez a hatterben, amig a latogato ir */
+async function solve() {
+  const { token, bits } = await rvGet('/api/challenge'), t = new TextEncoder(); chalAt = Date.now();
+  for (let n = 0; ; n += 256) {
+    const hs = await Promise.all(Array.from({ length: 256 }, (_, i) => crypto.subtle.digest('SHA-256', t.encode(`${token}:${n + i}`))));
+    const k = hs.findIndex(b => { const h = new Uint8Array(b); return ((h[0] << 16) | (h[1] << 8) | h[2]) >>> (24 - bits) === 0; });
+    if (k >= 0) return { token, nonce: n + k };
+  }
+}
+const prepare = () => { if (!chal || Date.now() - chalAt > 6e6) { chal = solve(); chal.catch(() => chal = null); } return chal; };
+if (api) {
+  $('#velemenyek').hidden = false; $('nav a[href="#velemenyek"]').hidden = false; $('#privRev').hidden = false;
+  for (let n = 1; n <= 5; n++) { const l = el('label', '', '★'), i = el('input'); i.type = 'radio'; i.name = 'stars'; i.value = n; l.prepend(i); $('#stars').append(l); }
+  $('#rvOs').value = isWin ? 'win' : isMac ? 'mac' : '';
+  const form = $('#revForm');
+  form.addEventListener('focusin', prepare); form.addEventListener('input', () => { if (rvErr) { rvErr = ''; drawReviews(); } });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (sending) return;
+    const stars = +($('#stars input:checked')?.value || 0);
+    if (!stars) { rvErr = 'e_stars'; drawReviews(); $('#stars input').focus(); return; }
+    sending = true; rvErr = ''; drawReviews();
+    try {
+      const c = await prepare(), wait = chalAt + 3500 - Date.now();
+      if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      const r = await fetch(api + '/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stars, name: $('#rvName').value, text: $('#rvText').value, os: $('#rvOs').value, lang, website: $('#rvWeb').value, ...c }) });
+      const j = await r.json();
+      if (j.error) { rvErr = EN['e_' + j.error] ? 'e_' + j.error : 'e_any'; if (['bot', 'expired', 'limit', 'early'].includes(j.error)) chal = null; }
+      else { chal = null; form.hidden = true; $('#revDone').hidden = false; $('#revDone').focus(); count('velemeny'); await loadReviews(); }
+    } catch { rvErr = 'e_any'; }
+    sending = false; drawReviews();
+  });
+  $('#revMore').onclick = () => loadReviews(true);
+  loadReviews();
+}
+
 /* ---------- nyelv, szinvilag, menu ---------- */
 function text() {
   root.lang = lang;
@@ -255,7 +338,7 @@ function text() {
   document.title = lang === 'en' ? 'Szaby Keys: reggae and dub instrument' : 'Szaby Keys: reggae és dub hangszer';
   const L = $('#lang'); L.textContent = lang === 'en' ? 'HU' : 'EN'; L.lang = lang === 'en' ? 'hu' : 'en';
   L.setAttribute('aria-label', lang === 'en' ? 'Váltás magyarra' : 'Switch to English');
-  show(); label(); skinLabel();
+  show(); label(); skinLabel(); drawReviews();
 }
 const skinLabel = () => $('#skinTxt').textContent = tr(day() ? 'night' : 'day');
 function skin() {
