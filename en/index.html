@@ -60,6 +60,7 @@ document.documentElement.classList.add('js');
         <a class="btn" href="#letoltes" data-i="cta1">Download free</a>
         <a class="btn ghost" href="#video" data-i="cta2">Watch the video</a>
       </div>
+      <p><a href="#ujdonsag" data-i="uL">Version 1.2 is out: new skank guitar and five reggae grooves</a></p>
       <p class="fine" data-i="fine">Works in Logic Pro, Ableton Live, Cubase, Reaper and other hosts, or on its own.</p>
     </div>
     <img class="hero-img shot" data-shot="hero" src="../img/hero.webp" srcset="../img/hero-s.webp 1028w, ../img/hero.webp 2056w" sizes="(max-width: 960px) 94vw, 60vw" width="2056" height="1596" alt="The Szaby Keys window: instrument list, drum pads, dub effects and keyboard" data-i-alt="heroAlt">
@@ -74,6 +75,36 @@ document.documentElement.classList.add('js');
   <div class="screen">
     <video id="promo" controls playsinline preload="none" poster="../img/poster-wide-en.webp"></video>
   </div>
+</section>
+
+<section id="ujdonsag" class="wrap">
+  <div class="head">
+    <h2 data-i="uH">What is new in 1.2?</h2>
+    <p data-i="uP">Try the new skank guitar right here. Everything else that changed is listed below it.</p>
+  </div>
+  <div class="padbox">
+    <div class="ab gab">
+      <div class="ab-txt">
+        <h3 id="ugH" data-i="ugH">New skank guitar</h3>
+        <p data-i="ugP">Made from Szaby’s own guitar playing. Hear it in a Rockers groove, and switch while it runs.</p>
+      </div>
+      <button class="btn ghost" id="gPlay" type="button"><span data-i="play">Play</span></button>
+      <div class="seg" role="group" aria-labelledby="ugH">
+        <button type="button" id="gSolo" aria-pressed="true" data-i="ugS">Guitar only</button>
+        <button type="button" id="gBand" aria-pressed="false" data-i="ugB">With the band</button>
+      </div>
+    </div>
+    <p class="gtip" data-i="ugT">Press any of the 48 chords to hear it. In the plugin one key is enough, and it also recognises the chord you hold.</p>
+    <div class="chords" id="chords" role="group" aria-label="The 48 chords of the guitar" data-i-label="ugC"></div>
+    <p class="msg" id="gMsg" role="status"></p>
+  </div>
+  <dl class="more news">
+    <div><dt data-i="u1">Five built-in reggae grooves</dt><dd data-i="u1d">One Drop, Rockers, Steppers, Lovers Rock and Rocksteady, with six parts and eight drum fills. <a href="#menetek">See them</a></dd></div>
+    <div><dt data-i="m5">Preset search and favourites</dt><dd data-i="m5d">Type what you are looking for and star the presets you like. They are there in every project.</dd></div>
+    <div><dt data-i="m6">Samples where you want them</dt><dd data-i="m6d">On Windows the installer lets you choose another folder or drive for them.</dd></div>
+    <div><dt data-i="u2">Safer plugin scanning</dt><dd data-i="u2d">If an external plugin crashes during the scan, Szaby Keys skips it next time and tells you which one it was.</dd></div>
+  </dl>
+  <p class="unote" data-i="uN">Already using it? Download the new version and install it over the old one. Your old projects sound the same as before.</p>
 </section>
 
 <section id="jatek" class="wrap">
@@ -163,7 +194,7 @@ document.documentElement.classList.add('js');
       <p data-i="tP">The “On the stage” view shows your setlist, lyrics and chords in large type. Store several sounds with every song and step to the next one with a single button.</p>
     </div>
   </div>
-  <div class="row">
+  <div class="row" id="menetek">
     <img class="shot" data-shot="groove" loading="lazy" src="../img/groove.webp" srcset="../img/groove-s.webp 1028w, ../img/groove.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Grooves: five reggae grooves, six parts and eight drum fills in place of the pads" data-i-alt="gAlt">
     <div>
       <h2 data-i="gH">A band to play along with</h2>
@@ -175,8 +206,6 @@ document.documentElement.classList.add('js');
     <div><dt data-i="m2">Other plugins in the chain</dt><dd data-i="m2d">Run up to four external VST3 or Audio Unit instruments through the dub effects.</dd></div>
     <div><dt>MIDI Learn</dt><dd data-i="m3d">Click a knob, turn a control on your hardware, and they are linked.</dd></div>
     <div><dt data-i="m4">Tempo and tuning</dt><dd data-i="m4d">Follows the tempo of your host, and tunes to the band when the band is not at 440 Hz.</dd></div>
-    <div><dt data-i="m5">Preset search and favourites</dt><dd data-i="m5d">Type what you are looking for and star the presets you like. They are there in every project.</dd></div>
-    <div><dt data-i="m6">Samples where you want them</dt><dd data-i="m6d">On Windows the installer lets you choose another folder or drive for them.</dd></div>
   </dl>
 </section>
 
@@ -359,5 +388,6 @@ document.documentElement.classList.add('js');
 <script src="../app.js"></script>
 <script src="../keys.js"></script>
 <script src="../midi.js"></script>
+<script src="../ujdonsag.js"></script>
 </body>
 </html>

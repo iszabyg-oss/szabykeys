@@ -228,6 +228,14 @@ dialog .btn{width:100%;min-height:60px;font-size:1.25rem}
 .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;border-radius:12px;background:var(--raised)}
 .x svg{width:22px;display:block;margin:auto;stroke:currentColor;stroke-width:2.500;stroke-linecap:round}
 
+/* ujdonsagok: az uj gitar es a tobbi valtozas */
+.gab{margin-bottom:26px}.gtip{margin-bottom:16px}
+.chords{display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.chords button{min-height:54px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--raised);font-weight:600;white-space:nowrap;touch-action:manipulation;transition:background .25s}
+.chords button:nth-child(4n+1){font-weight:700;border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.chords button:hover{border-color:var(--gold)}.chords .hit{background:#f4bf4a;color:#1d120b;transition:none}
+.news{margin-top:clamp(28px,3vw,44px)}.unote{margin-top:22px;font-size:1.2rem}
+
 /* MIDI-csomag */
 #midiList{list-style:none;margin:0 0 24px;padding:0;display:grid}
 #midiList li{position:relative;display:grid;grid-template-columns:56px 170px 1fr auto;gap:4px 20px;align-items:center;margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -276,6 +284,7 @@ dialog .btn{width:100%;min-height:60px;font-size:1.25rem}
   .gtools .chip:first-child{display:none}.gd>div{grid-template-columns:1fr}.pin{width:24px;height:24px;font-size:.9rem;margin:-6px 0 0 -6px;box-shadow:0 0 0 2px #1d120b}
   .kinst button{padding:0 12px 0 8px;gap:8px}.piano{height:230px;border-width:8px}.kpads{grid-template-columns:1fr 1fr}.kpad{min-height:84px}.kfoot .btn{width:100%}
   .pads{grid-template-columns:1fr 1fr}.pad{min-height:118px;padding:14px}
+  .chords{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.chords button{min-height:48px}
   .ab>*{flex:1 1 100%}.seg button{flex:1}
   .more,.support-in{grid-template-columns:1fr}
   .dl{grid-template-columns:1fr auto;gap:4px 12px;padding:18px}.dl span{grid-column:1/-1}.dl b{grid-column:1/-1;margin-top:10px}.dl em{grid-column:2;grid-row:1}

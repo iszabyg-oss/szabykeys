@@ -67,6 +67,7 @@ document.documentElement.classList.add('js');
         <a class="btn" href="#letoltes" data-i="cta1">Letöltés ingyen</a>
         <a class="btn ghost" href="#video" data-i="cta2">Videó megnézése</a>
       </div>
+      <p><a href="#ujdonsag" data-i="uL">Megjelent az 1.2: új skank gitár és öt reggae menet</a></p>
       <p class="fine" data-i="fine">Működik Logic Pro, Ableton Live, Cubase, Reaper és más programok alatt, vagy magában is.</p>
     </div>
     <img class="hero-img shot" data-shot="hero" src="img/hero.webp" srcset="img/hero-s.webp 1028w, img/hero.webp 2056w" sizes="(max-width: 960px) 94vw, 60vw" width="2056" height="1596" alt="A Szaby Keys felülete: hangszerlista, dobpadok, dub effektek és billentyűzet" data-i-alt="heroAlt">
@@ -81,6 +82,36 @@ document.documentElement.classList.add('js');
   <div class="screen">
     <video id="promo" controls playsinline preload="none" poster="img/poster-wide.webp"></video>
   </div>
+</section>
+
+<section id="ujdonsag" class="wrap">
+  <div class="head">
+    <h2 data-i="uH">Mi új az 1.2-ben?</h2>
+    <p data-i="uP">Az új skank gitárt itt ki is próbálhatod, alatta pedig ott van minden más, ami változott.</p>
+  </div>
+  <div class="padbox">
+    <div class="ab gab">
+      <div class="ab-txt">
+        <h3 id="ugH" data-i="ugH">Új skank gitár</h3>
+        <p data-i="ugP">Szaby saját gitárjátékából készült. Hallgasd meg egy Rockers menetben, és kapcsolgass zene közben.</p>
+      </div>
+      <button class="btn ghost" id="gPlay" type="button"><span data-i="play">Lejátszás</span></button>
+      <div class="seg" role="group" aria-labelledby="ugH">
+        <button type="button" id="gSolo" aria-pressed="true" data-i="ugS">Csak a gitár</button>
+        <button type="button" id="gBand" aria-pressed="false" data-i="ugB">Zenekarral</button>
+      </div>
+    </div>
+    <p class="gtip" data-i="ugT">Mind a 48 akkord megszólal, ha megnyomod. A pluginben egy billentyű is elég hozzá, de a lefogott akkordot is felismeri.</p>
+    <div class="chords" id="chords" role="group" aria-label="A gitár 48 akkordja" data-i-label="ugC"></div>
+    <p class="msg" id="gMsg" role="status"></p>
+  </div>
+  <dl class="more news">
+    <div><dt data-i="u1">Öt beépített reggae menet</dt><dd data-i="u1d">One Drop, Rockers, Steppers, Lovers Rock és Rocksteady, hat szólammal és nyolc dobátmenettel. <a href="#menetek">Így néz ki</a></dd></div>
+    <div><dt data-i="m5">Hangkereső és kedvencek</dt><dd data-i="m5d">Írd be, mit keresel, és csillagozd meg a kedvenc hangszíneidet. Minden projektben ott lesznek.</dd></div>
+    <div><dt data-i="m6">A minták oda kerülnek, ahova szeretnéd</dt><dd data-i="m6d">Windowson a telepítőben másik mappát vagy meghajtót is választhatsz nekik.</dd></div>
+    <div><dt data-i="u2">Biztosabb plugin-keresés</dt><dd data-i="u2d">Ha egy külső plugin összeomlik keresés közben, a Szaby Keys legközelebb kihagyja, és kiírja, melyik volt az.</dd></div>
+  </dl>
+  <p class="unote" data-i="uN">Már használod? Töltsd le az újat, és telepítsd a régire. A régi projektjeid ugyanúgy szólnak, mint eddig.</p>
 </section>
 
 <section id="jatek" class="wrap">
@@ -170,7 +201,7 @@ document.documentElement.classList.add('js');
       <p data-i="tP">Az „On the stage” nézetben ott a dalsorrend, a dalszöveg és az akkordok nagy betűkkel. Minden dalhoz több hangszínt menthetsz, és egy gombbal lépsz a következőre.</p>
     </div>
   </div>
-  <div class="row">
+  <div class="row" id="menetek">
     <img class="shot" data-shot="groove" loading="lazy" src="img/groove.webp" srcset="img/groove-s.webp 1028w, img/groove.webp 2056w" sizes="(max-width: 960px) 94vw, 58vw" width="2056" height="1596" alt="Grooves: öt reggae menet, hat szólam és nyolc dobátmenet a padok helyén" data-i-alt="gAlt">
     <div>
       <h2 data-i="gH">Zenekar, amelyre rájátszhatsz</h2>
@@ -182,8 +213,6 @@ document.documentElement.classList.add('js');
     <div><dt data-i="m2">Más pluginek a láncban</dt><dd data-i="m2d">Négy külső VST3 vagy Audio Unit hangszer szólhat a dub effekteken át.</dd></div>
     <div><dt>MIDI Learn</dt><dd data-i="m3d">Kattints egy gombra, tekerd meg a kontrollereden, és össze is vannak kötve.</dd></div>
     <div><dt data-i="m4">Tempó és hangolás</dt><dd data-i="m4d">Követi a zeneprogram tempóját, és a zenekarhoz hangolható, ha az nem 440 Hz-en játszik.</dd></div>
-    <div><dt data-i="m5">Hangkereső és kedvencek</dt><dd data-i="m5d">Írd be, mit keresel, és csillagozd meg a kedvenc hangszíneidet. Minden projektben ott lesznek.</dd></div>
-    <div><dt data-i="m6">A minták oda kerülnek, ahova szeretnéd</dt><dd data-i="m6d">Windowson a telepítőben másik mappát vagy meghajtót is választhatsz nekik.</dd></div>
   </dl>
 </section>
 
@@ -366,5 +395,6 @@ document.documentElement.classList.add('js');
 <script src="app.js"></script>
 <script src="keys.js"></script>
 <script src="midi.js"></script>
+<script src="ujdonsag.js"></script>
 </body>
 </html>

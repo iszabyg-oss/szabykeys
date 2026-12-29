@@ -35,6 +35,13 @@ const EN = {
   m4: 'Tempo and tuning', m4d: 'Follows the tempo of your host, and tunes to the band when the band is not at 440 Hz.',
   gAlt: 'Grooves: five reggae grooves, six parts and eight drum fills in place of the pads', gH: 'A band to play along with',
   gP: 'One Drop, Rockers, Steppers, Lovers Rock and Rocksteady: five built-in grooves, each at its own tempo. Switch the six parts on and off, and drag any of them into your song as MIDI.',
+  uL: 'Version 1.2 is out: new skank guitar and five reggae grooves',
+  uH: 'What is new in 1.2?', uP: 'Try the new skank guitar right here. Everything else that changed is listed below it.',
+  ugH: 'New skank guitar', ugP: 'Made from Szaby’s own guitar playing. Hear it in a Rockers groove, and switch while it runs.', ugS: 'Guitar only', ugB: 'With the band',
+  ugT: 'Press any of the 48 chords to hear it. In the plugin one key is enough, and it also recognises the chord you hold.', ugC: 'The 48 chords of the guitar', ugE: 'The sound could not be loaded. Please try again.',
+  u1: 'Five built-in reggae grooves', u1d: 'One Drop, Rockers, Steppers, Lovers Rock and Rocksteady, with six parts and eight drum fills. <a href="#menetek">See them</a>',
+  u2: 'Safer plugin scanning', u2d: 'If an external plugin crashes during the scan, Szaby Keys skips it next time and tells you which one it was.',
+  uN: 'Already using it? Download the new version and install it over the old one. Your old projects sound the same as before.',
   m5: 'Preset search and favourites', m5d: 'Type what you are looking for and star the presets you like. They are there in every project.',
   m6: 'Samples where you want them', m6d: 'On Windows the installer lets you choose another folder or drive for them.',
   lH: 'Download', lP: 'Free, no sign-up. Pick your computer and the download starts right away.',
@@ -74,7 +81,7 @@ const EN = {
   close: 'Close', tyH: 'Your download is starting', tyP: 'Szaby Keys is free. If you enjoy it, buy me a coffee: that is what the next sounds are made of.',
   later: 'Not now, just the download', afterH: 'Once it has downloaded', again: 'Nothing happened?', againL: 'Download again', os2t: 'Mac, Intel'
 };
-const HU = { stop: 'Megállítás', kLoad: 'Hangok betöltése…', kErr: 'A hangok nem töltődtek be. Nyomj meg egy billentyűt, és újra megpróbálja.', day: 'Nappali', night: 'Éjszakai',
+const HU = { stop: 'Megállítás', ugE: 'A hang nem töltődött be. Próbáld meg újra.', kLoad: 'Hangok betöltése…', kErr: 'A hangok nem töltődtek be. Nyomj meg egy billentyűt, és újra megpróbálja.', day: 'Nappali', night: 'Éjszakai',
   rvEmpty: 'Még nincs írásos vélemény. A tiéd lehet az első.', rvDown: 'A vélemények most nem tölthetők be. Próbáld meg később.', rvAnon: 'Névtelen', rvReply: 'Szaby G válasza',
   rvBusy: 'Küldés…', rvOne: 'értékelés', rvMany: 'értékelés', rvStar: 'csillag az 5-ből',
   e_stars: 'Előbb válaszd ki a csillagokat.', e_link: 'Linket nem fogadunk el. Vedd ki a szövegből, és küldd el újra.', e_long: 'Túl hosszú: a vélemény legfeljebb 1000, a név 40 karakter lehet.',
