@@ -6,12 +6,12 @@ window.SZABY = {
   counter: 'szabykeys',
   // A vélemények kiszolgálója (https://….workers.dev). Amíg üres, a Vélemények rész nem látszik.
   reviews: 'https://szabykeys-velemenyek.szabykeys-velemenyek.workers.dev',
-  version: '1.1.1',
+  version: '1.2.0',
   // A telepítők helye (GitHub Releases)
-  base: 'https://github.com/iszabyg-oss/szabykeys/releases/download/v1.1.1/',
+  base: 'https://github.com/iszabyg-oss/szabykeys/releases/download/v1.2.0/',
   files: {
-    arm: 'SzabyKeys-1.1.1-macOS-AppleSilicon.pkg',
-    intel: 'SzabyKeys-1.1.1-macOS-Intel.pkg',
-    win: 'SzabyKeys-1.1.1-Windows-Setup.exe'
+    arm: 'SzabyKeys-1.2.0-macOS-AppleSilicon.pkg',
+    intel: 'SzabyKeys-1.2.0-macOS-Intel.pkg',
+    win: 'SzabyKeys-1.2.0-Windows-Setup.exe'
   }
 };
