@@ -243,10 +243,10 @@ FX.forEach(([n, c, d]) => {
   $('#pads').append(b);
 });
 
-/* ---------- video: magyarul telefonon az allo valtozat; angolul mindig az angol kommentaros fekvo ---------- */
-const v = $('#promo'), tall = lang === 'hu' && matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+/* ---------- video: telefonon az allo valtozat; angolul az angol nyelvu ---------- */
+const v = $('#promo'), tall = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 $('.screen').classList.toggle('tall', tall);
-const film = lang === 'en' ? 'wide-en' : tall ? 'tall' : 'wide';
+const film = (tall ? 'tall' : 'wide') + (lang === 'en' ? '-en' : '');
 v.poster = `${UP}img/poster-${film}.webp`; v.src = `${UP}media/promo-${film}.mp4`;
 v.onplay = () => { halt(); abStop(); window.KEYS?.stop(); };
 
