@@ -1,17 +1,17 @@
 /* Interaktív reggae-lecke: szólamonként kapcsolható, 4 ütemes hurkok és a rács (Tools/build_lesson.mjs készíti az oldalt és a hangokat) */
 (() => {
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], X = window.LECKE, box = $('#lesson'), P = ['drums', 'bass', 'skank', 'organ', 'lead'];
-const LEN = 4 * 240 / 90, PAD = .1, STEP = LEN / 64;            // a fájlok elején-végén 0,1 mp körbeforgó ráhagyás van
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], X = window.LECKE, box = $('#lesson'), P = ['drums', 'bass', 'guitar', 'piano', 'organ', 'lead'];
+const PAD = .1, len = g => 960 / X.grid[g].bpm;                 // 4 ütem a menet saját tempóján; a fájlok elején-végén 0,1 mp körbeforgó ráhagyás van
 let ctx, bus, cur = 'onedrop', on = new Set(P), srcs = [], gains = {}, t0 = 0, playing = false, building = false, joined = 0, want = 0, last = -1, shown = -1;
 const cache = {}, msg = t => $('#lmsg').textContent = t;
 const rows = $$('.lr[data-row]').map(r => ({ el: r, k: r.dataset.row, of: r.dataset.of, c: [...r.querySelectorAll('i')] })), nums = [...$('.lnum .lc').children], chs = [...$('#lch').children];
-function seam(b) {                                                // a tömörítés miatt a hurok két vége kissé eltér: 20 ms átúszás a hurok eleje előtti ráhagyásba
+function seam(b, LEN) {                                                // a tömörítés miatt a hurok két vége kissé eltér: 20 ms átúszás a hurok eleje előtti ráhagyásba
   const r = b.sampleRate, p = Math.round(PAD * r), n = Math.round(LEN * r), m = Math.round(.02 * r);
   for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 1; i <= m; i++) { const w = 1 - (i - 1) / m; d[p + n - i] = d[p + n - i] * (1 - w) + d[p - i] * w; } }
   return b;
 }
 function load(g) {
-  return cache[g] ??= Promise.all(P.map(p => fetch(`${box.dataset.hang}${g}-${p}.m4a`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(seam))).catch(e => { delete cache[g]; throw e; });
+  return cache[g] ??= Promise.all(P.map(p => fetch(`${box.dataset.hang}${g}-${p}.m4a`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => seam(b, len(g))))).catch(e => { delete cache[g]; throw e; });
 }
 function bar(b) {                                                 // egy ütem kirajzolása
   if (b === shown) return; shown = b;
@@ -39,22 +39,22 @@ async function start() {
   if (id !== want) return;
   halt(); t0 = ctx.currentTime + .06; joined = 0;
   bufs.forEach((b, i) => {
-    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + LEN;
+    const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len(cur);
     g.gain.value = on.has(P[i]) ? 1 : 0; s.connect(g).connect(bus); s.start(t0, PAD); s.g = g; srcs.push(s); gains[P[i]] = g;
   });
   playing = true; shown = -1; msg(building ? X.ui.only : ''); ui(); requestAnimationFrame(frame);
 }
 function frame() {
   if (!playing) return;
-  const t = Math.max(0, ctx.currentTime - t0 - (ctx.outputLatency || 0)), n = Math.floor(t / LEN);
+  const LEN = len(cur), t = Math.max(0, ctx.currentTime - t0 - (ctx.outputLatency || 0)), n = Math.floor(t / LEN);
   if (building && n > joined) { joined = n; if (n < P.length) on.add(P[n]); if (n >= P.length - 1) building = false; msg(''); mix(); ui(); }
-  const s = Math.floor(t % LEN / STEP); bar(s >> 4); head(s & 15);
+  const s = Math.min(63, Math.floor(t % LEN / LEN * 64)); bar(s >> 4); head(s & 15);
   requestAnimationFrame(frame);
 }
 $('#lplay').onclick = () => playing ? stop() : start();
 $('#lbuild').onclick = () => { building = true; on = new Set(['drums']); ui(); start(); };
 $$('.lp').forEach(b => b.onclick = () => { building = false; msg(''); on.has(b.dataset.part) ? on.delete(b.dataset.part) : on.add(b.dataset.part); if (ctx) mix(); ui(); });
-$$('[data-g]').forEach(b => b.onclick = () => { if (b.dataset.g === cur) return; cur = b.dataset.g; $('#ltip').textContent = X.tip[cur]; shown = -1; if (playing) { halt(); start(); } else bar(0); ui(); });
+$$('[data-g]').forEach(b => b.onclick = () => { if (b.dataset.g === cur) return; cur = b.dataset.g; $('#ltip').textContent = X.tip[cur]; $('#lbpm').textContent = X.grid[cur].bpm + ' BPM'; shown = -1; if (playing) { halt(); start(); } else bar(0); ui(); });
 $$('[data-keys]').forEach(f => {                                  // kis billentyűzet-rajz a megjelölt hangokkal
   const k = f.dataset.keys.split(',').map(Number), W = [0, 2, 4, 5, 7, 9, 11], B = [[1, 1], [3, 2], [6, 4], [8, 5], [10, 6]], r = (x, w, h, n, c) => `<rect x="${x}" y="1" width="${w}" height="${h}" rx="3" class="${c}${k.includes(n) ? ' hit' : ''}"/>`;
   f.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 212 112" aria-hidden="true">${W.map((n, i) => r(1 + i * 30, 29, 110, n, 'w')).join('')}${B.map(([n, i]) => r(i * 30 - 8, 18, 68, n, 'b')).join('')}</svg>`);

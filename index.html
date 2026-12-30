@@ -110,6 +110,8 @@ document.documentElement.classList.add('js');
     <div><dt data-i="m5">Hangkereső és kedvencek</dt><dd data-i="m5d">Írd be, mit keresel, és csillagozd meg a kedvenc hangszíneidet. Minden projektben ott lesznek.</dd></div>
     <div><dt data-i="m6">A minták oda kerülnek, ahova szeretnéd</dt><dd data-i="m6d">Windowson a telepítőben másik mappát vagy meghajtót is választhatsz nekik.</dd></div>
     <div><dt data-i="u2">Biztosabb plugin-keresés</dt><dd data-i="u2d">Ha egy külső plugin összeomlik keresés közben, a Szaby Keys legközelebb kihagyja, és kiírja, melyik volt az.</dd></div>
+    <div><dt data-i="u3">1.2.1: egy dob, egy hang</dt><dd data-i="u3d">A felvett dobok és ütőhangszerek minden leütésre ugyanazt a hangot adják, nem váltakozik több felvétel.</dd></div>
+    <div><dt data-i="u4">1.2.1: csak az marad, amit elmentesz</dt><dd data-i="u4d">Ha hangszert választasz, az alaphangja jön vissza. Az elmentett hangjaid és a projektjeid beállításai megmaradnak.</dd></div>
   </dl>
   <p class="unote" data-i="uN">Már használod? Töltsd le az újat, és telepítsd a régire. A régi projektjeid ugyanúgy szólnak, mint eddig.</p>
 </section>
@@ -219,19 +221,19 @@ document.documentElement.classList.add('js');
 <section id="midi" class="wrap">
   <div class="head">
     <h2 data-i="rmH">Ingyenes reggae MIDI-csomag</h2>
-    <p data-i="rmP">Öt kész menet, mind 90 BPM. Húzd be a zeneprogramodba, és rakd össze belőlük a saját dalodat. Amit itt hallasz, azt mind a Szaby Keys játssza.</p>
+    <p data-i="rmP">Öt kész menet, mind a saját tempójában. Húzd be a zeneprogramodba, és rakd össze belőlük a saját dalodat. Amit itt hallasz, azt mind a Szaby Keys játssza.</p>
   </div>
   <div class="padbox midibox">
     <ul id="midiList">
-      <li data-midi="onedrop"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>One Drop</h3><p data-i="rm1">A klasszikus roots alap: a dob csak a második és a negyedik ütésre esik, fölötte melodika.</p><b>Am</b></li>
-      <li data-midi="rockers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rockers</h3><p data-i="rm2">Hajtós láb- és pergődob, vándorló basszus, fúvósok.</p><b>Em</b></li>
-      <li data-midi="steppers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Steppers</h3><p data-i="rm3">Végig menetelő lábdob, súlyos basszus, dub melodika.</p><b>Dm</b></li>
-      <li data-midi="lovers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Lovers Rock</h3><p data-i="rm4">Lágy szeptimakkordok, zongora, szaxofon.</p><b>G</b></li>
-      <li data-midi="rocksteady"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rocksteady</h3><p data-i="rm5">Énekelhető basszusmenet, zongora, kétszólamú fúvósok.</p><b>C</b></li>
+      <li data-midi="onedrop"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>One Drop</h3><p data-i="rm1">A klasszikus roots alap: a dob csak a második és a negyedik ütésre esik, fölötte melodika.</p><b>Am, 72 BPM</b></li>
+      <li data-midi="rockers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rockers</h3><p data-i="rm2">Hajtós láb- és pergődob, vándorló basszus, fúvósok.</p><b>Em, 80 BPM</b></li>
+      <li data-midi="steppers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Steppers</h3><p data-i="rm3">Végig menetelő lábdob, súlyos basszus, dub melodika.</p><b>Dm, 68 BPM</b></li>
+      <li data-midi="lovers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Lovers Rock</h3><p data-i="rm4">Lágy akkordok, elektromos zongora, szaxofon.</p><b>G, 78 BPM</b></li>
+      <li data-midi="rocksteady"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rocksteady</h3><p data-i="rm5">Énekelhető basszusmenet, zongora, kétszólamú fúvósok.</p><b>C, 92 BPM</b></li>
     </ul>
     <div class="kfoot">
-      <p data-i="rmF">Menetenként 16 ütem versszakkal és refrénnel, külön fájlban a dob, a basszus, a skank, az orgona és a dallam. Hozzá nyolc dobátmenet. A saját zenédben szabadon használhatod.</p>
-      <a class="btn" id="midiDl" href="midi/SzabyKeys-Reggae-MIDI-90BPM.zip" download data-i="rmD">MIDI-csomag letöltése</a>
+      <p data-i="rmF">Menetenként 16 ütem, külön fájlban a dob, a basszus, a gitár, a zongora, az orgona és a dallam. Hozzá nyolc dobátmenet. A saját zenédben szabadon használhatod.</p>
+      <a class="btn" id="midiDl" href="midi/SzabyKeys-Reggae-MIDI-2.0.zip" download data-i="rmD">MIDI-csomag letöltése</a>
     </div>
   </div>
   <p class="lmore"><a href="lecke/" data-i="rmL">Hogyan épül fel egy reggae menet? Hallgatható lecke, szólamonként</a></p>

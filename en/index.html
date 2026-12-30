@@ -103,6 +103,8 @@ document.documentElement.classList.add('js');
     <div><dt data-i="m5">Preset search and favourites</dt><dd data-i="m5d">Type what you are looking for and star the presets you like. They are there in every project.</dd></div>
     <div><dt data-i="m6">Samples where you want them</dt><dd data-i="m6d">On Windows the installer lets you choose another folder or drive for them.</dd></div>
     <div><dt data-i="u2">Safer plugin scanning</dt><dd data-i="u2d">If an external plugin crashes during the scan, Szaby Keys skips it next time and tells you which one it was.</dd></div>
+    <div><dt data-i="u3">1.2.1: one drum, one sound</dt><dd data-i="u3d">Recorded drums and percussion play the same sound on every hit. Several recordings no longer alternate.</dd></div>
+    <div><dt data-i="u4">1.2.1: only what you save stays</dt><dd data-i="u4d">Picking an instrument brings back its default sound. Your saved sounds and project settings are kept.</dd></div>
   </dl>
   <p class="unote" data-i="uN">Already using it? Download the new version and install it over the old one. Your old projects sound the same as before.</p>
 </section>
@@ -212,19 +214,19 @@ document.documentElement.classList.add('js');
 <section id="midi" class="wrap">
   <div class="head">
     <h2 data-i="rmH">Free reggae MIDI pack</h2>
-    <p data-i="rmP">Five ready-made grooves, all at 90 BPM. Drag them into your music software and build your own song. Everything you hear here is played by Szaby Keys.</p>
+    <p data-i="rmP">Five ready-made grooves, each at its own tempo. Drag them into your music software and build your own song. Everything you hear here is played by Szaby Keys.</p>
   </div>
   <div class="padbox midibox">
     <ul id="midiList">
-      <li data-midi="onedrop"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>One Drop</h3><p data-i="rm1">The classic roots beat: the drum drops on beats two and four, with a melodica on top.</p><b>Am</b></li>
-      <li data-midi="rockers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rockers</h3><p data-i="rm2">Driving kick and snare, a walking bass line and horns.</p><b>Em</b></li>
-      <li data-midi="steppers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Steppers</h3><p data-i="rm3">A marching kick all the way, heavy bass and dub melodica.</p><b>Dm</b></li>
-      <li data-midi="lovers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Lovers Rock</h3><p data-i="rm4">Soft seventh chords, piano and saxophone.</p><b>G</b></li>
-      <li data-midi="rocksteady"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rocksteady</h3><p data-i="rm5">A bass line you can sing, piano and horns in two parts.</p><b>C</b></li>
+      <li data-midi="onedrop"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>One Drop</h3><p data-i="rm1">The classic roots beat: the drum drops on beats two and four, with a melodica on top.</p><b>Am, 72 BPM</b></li>
+      <li data-midi="rockers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rockers</h3><p data-i="rm2">Driving kick and snare, a walking bass line and horns.</p><b>Em, 80 BPM</b></li>
+      <li data-midi="steppers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Steppers</h3><p data-i="rm3">A marching kick all the way, heavy bass and dub melodica.</p><b>Dm, 68 BPM</b></li>
+      <li data-midi="lovers"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Lovers Rock</h3><p data-i="rm4">Soft chords, electric piano and saxophone.</p><b>G, 78 BPM</b></li>
+      <li data-midi="rocksteady"><button class="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4.5v15l12.5-7.5z"/><path class="s" d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><h3>Rocksteady</h3><p data-i="rm5">A bass line you can sing, piano and horns in two parts.</p><b>C, 92 BPM</b></li>
     </ul>
     <div class="kfoot">
-      <p data-i="rmF">16 bars each, with a verse and a chorus. Drums, bass, skank, organ and lead come as separate files, plus eight drum fills. Use them freely in your own music.</p>
-      <a class="btn" id="midiDl" href="../midi/SzabyKeys-Reggae-MIDI-90BPM.zip" download data-i="rmD">Download the MIDI pack</a>
+      <p data-i="rmF">16 bars each. Drums, bass, guitar, piano, organ and lead come as separate files, plus eight drum fills. Use them freely in your own music.</p>
+      <a class="btn" id="midiDl" href="../midi/SzabyKeys-Reggae-MIDI-2.0.zip" download data-i="rmD">Download the MIDI pack</a>
     </div>
   </div>
   <p class="lmore"><a href="lesson/" data-i="rmL">How is a reggae groove built? A lesson you can hear, part by part</a></p>
