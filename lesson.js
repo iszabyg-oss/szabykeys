@@ -2,7 +2,7 @@
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], X = window.LECKE, box = $('#lesson'), P = ['drums', 'bass', 'guitar', 'piano', 'organ', 'lead'];
 const PAD = .1, len = g => 960 / X.grid[g].bpm;                 // 4 ütem a menet saját tempóján; a fájlok elején-végén 0,1 mp körbeforgó ráhagyás van
-let ctx, bus, cur = 'onedrop', on = new Set(P), srcs = [], gains = {}, t0 = 0, playing = false, building = false, joined = 0, want = 0, last = -1, shown = -1;
+let ctx, bus, boost, cur = 'onedrop', on = new Set(P), srcs = [], gains = {}, t0 = 0, playing = false, building = false, joined = 0, want = 0, last = -1, shown = -1;
 const cache = {}, msg = t => $('#lmsg').textContent = t;
 const rows = $$('.lr[data-row]').map(r => ({ el: r, k: r.dataset.row, of: r.dataset.of, c: [...r.querySelectorAll('i')] })), nums = [...$('.lnum .lc').children], chs = [...$('#lch').children];
 function seam(b, LEN) {                                                // a tömörítés miatt a hurok két vége kissé eltér: 20 ms átúszás a hurok eleje előtti ráhagyásba
@@ -25,22 +25,24 @@ function ui() {
   $$('[data-g]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === cur));
   box.classList.toggle('playing', playing); $('#lplay').setAttribute('aria-label', playing ? X.ui.stop : X.ui.play); $('#lbuild').setAttribute('aria-pressed', building);
 }
-function mix() { for (const p of P) gains[p]?.gain.setTargetAtTime(on.has(p) ? 1 : 0, ctx.currentTime, .012); }
+/* a teljes zenekar az eredeti arányokkal szól; ha csak halk hangszer van bekapcsolva (például az orgona egyedül), legfeljebb 12 dB-lel hangosabb */
+function lift() { const s = P.reduce((a, p, i) => a + (on.has(p) ? 10 ** ((X.grid[cur].l?.[i] ?? -20) / 10) : 0), 0); return s ? 10 ** (Math.min(12, Math.max(0, -26 - 10 * Math.log10(s))) / 20) : 1; }
+function mix() { for (const p of P) gains[p]?.gain.setTargetAtTime(on.has(p) ? 1 : 0, ctx.currentTime, .012); boost.gain.setTargetAtTime(lift(), ctx.currentTime, .03); }
 function halt() { for (const s of srcs) { try { s.g.gain.setTargetAtTime(0, ctx.currentTime, .015); s.stop(ctx.currentTime + .1); } catch {} } srcs = []; gains = {}; }
 function stop() { want++; halt(); playing = building = false; head(-1); shown = -1; bar(0); msg(''); ui(); }
 async function start() {
   const id = ++want;
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)(); bus = ctx.createDynamicsCompressor();
-    Object.assign(bus.threshold, { value: -4 }); bus.knee.value = 0; bus.ratio.value = 20; bus.attack.value = .002; bus.release.value = .08; bus.connect(ctx.destination);
+    Object.assign(bus.threshold, { value: -4 }); bus.knee.value = 0; bus.ratio.value = 20; bus.attack.value = .002; bus.release.value = .08; bus.connect(ctx.destination); boost = ctx.createGain(); boost.connect(bus);
   }
   ctx.resume(); if (!cache[cur]) msg(X.ui.load);
   let bufs; try { bufs = await load(cur); } catch { if (id === want) { stop(); msg(X.ui.err); } return; }
   if (id !== want) return;
-  halt(); t0 = ctx.currentTime + .06; joined = 0;
+  halt(); t0 = ctx.currentTime + .06; joined = 0; boost.gain.setTargetAtTime(lift(), ctx.currentTime, .01);
   bufs.forEach((b, i) => {
     const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = b; s.loop = true; s.loopStart = PAD; s.loopEnd = PAD + len(cur);
-    g.gain.value = on.has(P[i]) ? 1 : 0; s.connect(g).connect(bus); s.start(t0, PAD); s.g = g; srcs.push(s); gains[P[i]] = g;
+    g.gain.value = on.has(P[i]) ? 1 : 0; s.connect(g).connect(boost); s.start(t0, PAD); s.g = g; srcs.push(s); gains[P[i]] = g;
   });
   playing = true; shown = -1; msg(building ? X.ui.only : ''); ui(); requestAnimationFrame(frame);
 }
